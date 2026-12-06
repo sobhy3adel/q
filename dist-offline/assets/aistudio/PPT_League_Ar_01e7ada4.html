@@ -1,0 +1,3843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PPT دوري</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #38003c;
+        --secondary-color: #e90052;
+        --light-bg: #f5f5f5;
+        --white: #ffffff;
+        --success: #00ff87;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --info: #00a8ff;
+        --epl-blue: #00ff87;
+        --epl-dark: #1c1c1c;
+        --epl-light: #f0f0f0;
+        --epl-purple: #38003c;
+        --epl-pink: #e90052;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: #333;
+        line-height: 1.6;
+        min-height: 100vh;
+        padding: 20px;
+        padding-bottom: 100px; /* Space for fixed news bar */
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Enhanced EPL Header */
+      header {
+        background: linear-gradient(90deg, var(--primary-color) 0%, #4a0080 50%, var(--secondary-color) 100%);
+        color: white;
+        padding: 25px 0;
+        text-align: center;
+        margin-bottom: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+        border: 3px solid var(--epl-blue);
+        animation: headerGlow 4s infinite alternate;
+      }
+
+      @keyframes headerGlow {
+        0% {
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 255, 135, 0.2);
+        }
+        100% {
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 30px rgba(233, 0, 82, 0.4);
+        }
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 255, 135, 0.1) 0%,
+          rgba(0, 255, 135, 0) 70%
+        );
+        transform: rotate(30deg);
+      }
+
+      header h1 {
+        margin-bottom: 10px;
+        font-size: 2.8rem;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        position: relative;
+        color: white;
+        letter-spacing: 1px;
+        font-weight: 900;
+      }
+
+      header a {
+        color: var(--epl-blue);
+        text-decoration: none;
+        font-size: 1.1rem;
+        position: relative;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 5px 15px;
+        border-radius: 20px;
+      }
+
+      header a:hover {
+        color: white;
+        text-decoration: none;
+        background: rgba(0, 0, 0, 0.5);
+        transform: scale(1.05);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(to left, var(--primary-color), #5e00a3);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        margin: 10px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn:hover {
+        background: linear-gradient(to left, var(--secondary-color), #ff2d6d);
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn:active {
+        transform: translateY(2px);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(to left, #6c757d, #5a6268);
+      }
+
+      .btn-success {
+        background: linear-gradient(to left, var(--success), #00cc77);
+      }
+
+      .btn-danger {
+        background: linear-gradient(to left, var(--danger), #bd2130);
+      }
+
+      .btn-warning {
+        background: linear-gradient(to left, var(--warning), #e0a800);
+        color: #212529;
+      }
+
+      .btn-info {
+        background: linear-gradient(to left, var(--info), #0077b6);
+      }
+
+      .dashboard {
+        display: none;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+        animation: fadeIn 0.6s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 14px 18px;
+        border: 2px solid #e1e5eb;
+        border-radius: 12px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(56, 0, 60, 0.15);
+        outline: none;
+        background: white;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        background-color: var(--white);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        border-radius: 15px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 16px 24px;
+        text-align: right;
+        border-bottom: 1px solid #eaeef2;
+      }
+
+      th {
+        background: linear-gradient(to left, var(--primary-color), #4a0080);
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f9fafc;
+      }
+
+      tr:hover {
+        background-color: #f1f5ff;
+        transition: background-color 0.2s;
+      }
+
+      /* Updated to +1 points button */
+      .points-btn {
+        background: linear-gradient(to left, var(--success), #00cc77);
+        color: var(--epl-dark);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 5px;
+      }
+
+      .points-btn:hover {
+        background: linear-gradient(to left, #00e676, #00c853);
+        transform: scale(1.15);
+      }
+
+      .minus-btn {
+        background: linear-gradient(to left, var(--danger), #dc3545);
+        color: white;
+      }
+
+      .minus-btn:hover {
+        background: linear-gradient(to left, #c82333, #bd2130);
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+      }
+
+      .modal-content {
+        background-color: var(--white);
+        margin: 8% auto;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        width: 90%;
+        max-width: 550px;
+        animation: modalopen 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        border: 3px solid var(--epl-blue);
+      }
+
+      @keyframes modalopen {
+        from {
+          opacity: 0;
+          transform: translateY(-80px) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .close {
+        color: #aaa;
+        position: absolute;
+        top: 25px;
+        left: 30px;
+        font-size: 36px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .close:hover {
+        color: var(--danger);
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 25px;
+        cursor: pointer;
+        color: white;
+        font-weight: 700;
+        padding: 12px 20px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        background: linear-gradient(to left, var(--primary-color), #5e00a3);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .back-btn:hover {
+        background: linear-gradient(to left, var(--secondary-color), #ff2d6d);
+        transform: translateY(-3px);
+      }
+
+      .back-btn i {
+        margin-left: 10px;
+        font-size: 20px;
+      }
+
+      .tabs {
+        display: flex;
+        margin-bottom: 35px;
+        background-color: #eef2f7;
+        border-radius: 50px;
+        padding: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        flex-wrap: wrap;
+      }
+
+      .tab {
+        padding: 14px 28px;
+        cursor: pointer;
+        border-radius: 50px;
+        margin-left: 8px;
+        font-weight: 700;
+        transition: all 0.4s ease;
+        flex: 1;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 120px;
+      }
+
+      .tab:hover {
+        background-color: rgba(56, 0, 60, 0.15);
+      }
+
+      .tab.active {
+        background: linear-gradient(to left, var(--primary-color), #4a0080);
+        color: white;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.6s ease;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .class-selector {
+        margin-bottom: 30px;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .class-selector select {
+        padding: 14px 22px;
+        border-radius: 12px;
+        border: 2px solid #ced4da;
+        width: 100%;
+        font-size: 16px;
+        background-color: white;
+        font-weight: 600;
+      }
+
+      .preload-screen {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        text-align: center;
+        max-width: 800px;
+        margin: 40px auto;
+        animation: fadeIn 1s ease;
+        border: 3px solid var(--epl-blue);
+      }
+
+      .preload-screen h2 {
+        color: var(--primary-color);
+        margin-bottom: 25px;
+        font-size: 2.5rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .preload-screen p {
+        color: #555;
+        margin-bottom: 35px;
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.8;
+      }
+
+      .btn-group {
+        margin-top: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 50px;
+      }
+
+      .feature-card {
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        transition: all 0.4s ease;
+        border: 2px solid #e9ecef;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        border-color: var(--epl-blue);
+      }
+
+      .feature-card i {
+        font-size: 54px;
+        color: var(--primary-color);
+        margin-bottom: 25px;
+        background: linear-gradient(
+          to left,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .feature-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+      }
+
+      .notification {
+        position: fixed;
+        top: 30px;
+        left: 30px;
+        padding: 18px 30px;
+        border-radius: 12px;
+        background: linear-gradient(to left, var(--success), #00cc77);
+        color: var(--epl-dark);
+        font-weight: 700;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        z-index: 2000;
+        transform: translateX(-120%);
+        transition: transform 0.6s ease;
+        font-size: 1.1rem;
+      }
+
+      .notification.show {
+        transform: translateX(0);
+      }
+
+      .password-field {
+        position: relative;
+      }
+
+      .password-field i {
+        position: absolute;
+        left: 20px;
+        top: 48px;
+        cursor: pointer;
+        color: #777;
+        font-size: 1.2rem;
+      }
+
+      .student-points {
+        font-weight: 800;
+        font-size: 1.3rem;
+        color: var(--primary-color);
+      }
+
+      .student-name {
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* Enhanced EPL Style Scoreboard */
+      .epl-scoreboard {
+        background: var(--epl-dark);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        margin-bottom: 40px;
+        color: white;
+        border: 4px solid var(--epl-blue);
+        background: linear-gradient(135deg, #0a0a0a, #1e1e1e);
+      }
+
+      .epl-header {
+        background: linear-gradient(to left, var(--primary-color), #4a0080);
+        padding: 20px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.6rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        position: relative;
+        font-family: "Arial Black", sans-serif;
+      }
+
+      .epl-header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--epl-blue);
+      }
+
+      .epl-teams {
+        display: flex;
+        justify-content: space-between;
+        padding: 30px;
+        align-items: center;
+        background: rgba(10, 10, 10, 0.7);
+      }
+
+      .epl-team {
+        width: 40%;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .epl-team-name {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        color: white;
+        text-shadow: 0 0 12px rgba(0, 255, 135, 0.7);
+        font-family: "Arial", sans-serif;
+        letter-spacing: 1px;
+      }
+
+      .epl-team-logo {
+        width: 100px;
+        height: 100px;
+        background: var(--white);
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        border: 4px solid var(--epl-blue);
+        box-shadow: 0 0 20px rgba(0, 255, 135, 0.5);
+        transition: all 0.3s;
+      }
+
+      .epl-team-logo:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(0, 255, 135, 0.8);
+      }
+
+      .epl-vs {
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--epl-blue);
+        width: 20%;
+        text-align: center;
+        text-shadow: 0 0 15px var(--epl-blue);
+        font-family: "Impact", sans-serif;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+
+      .epl-score {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        border-top: 4px solid var(--epl-blue);
+        border-bottom: 4px solid var(--epl-blue);
+        background: linear-gradient(to bottom, #121212, #000000);
+      }
+
+      .epl-score-display {
+        font-size: 6rem;
+        font-weight: 900;
+        margin: 0 40px;
+        color: white;
+        text-shadow: 0 0 25px var(--epl-blue);
+        min-width: 180px;
+        text-align: center;
+        font-family: "Arial Black", sans-serif;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 15px;
+        padding: 10px 30px;
+        transition: all 0.3s;
+      }
+
+      .score-change {
+        animation: scorePop 0.5s;
+      }
+
+      @keyframes scorePop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+      }
+
+      .epl-colon {
+        font-size: 5rem;
+        color: var(--epl-blue);
+        text-shadow: 0 0 20px var(--epl-blue);
+      }
+
+      .epl-controls {
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        border-bottom: 4px solid var(--epl-blue);
+      }
+
+      .epl-goal-btn {
+        background: var(--epl-blue);
+        color: var(--epl-dark);
+        border: none;
+        padding: 15px 30px;
+        border-radius: 12px;
+        font-size: 1.3rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 5px 15px rgba(0, 255, 135, 0.3);
+        font-family: "Arial", sans-serif;
+      }
+
+      .epl-goal-btn:hover {
+        background: white;
+        transform: scale(1.08);
+        box-shadow: 0 0 25px var(--epl-blue);
+      }
+
+      .epl-goal-btn i {
+        font-size: 1.6rem;
+      }
+
+      .epl-points-control {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      .epl-points-input {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px 35px;
+        border-radius: 60px;
+      }
+
+      .epl-points-input label {
+        font-weight: 700;
+        color: var(--epl-blue);
+        font-size: 1.4rem;
+        text-shadow: 0 0 8px var(--epl-blue);
+      }
+
+      .epl-points-input input {
+        width: 100px;
+        padding: 15px;
+        border-radius: 12px;
+        border: 3px solid var(--epl-blue);
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        font-size: 1.5rem;
+        text-align: center;
+        font-weight: 800;
+      }
+
+      .epl-end-btn {
+        background: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 18px 45px;
+        border-radius: 60px;
+        font-size: 1.5rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin: 30px auto;
+        box-shadow: 0 0 25px rgba(233, 0, 82, 0.7);
+        display: block;
+        font-family: "Arial Black", sans-serif;
+        letter-spacing: 1px;
+      }
+
+      .epl-end-btn:hover {
+        background: #ff2d6d;
+        transform: scale(1.08);
+      }
+
+      .student-edit-btn {
+        background: var(--info);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 1rem;
+        margin-left: 8px;
+        font-weight: 600;
+      }
+
+      .student-edit-btn:hover {
+        background: #0077b6;
+        transform: scale(1.05);
+      }
+
+      .help-btn {
+        position: fixed;
+        bottom: 100px;
+        left: 30px;
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(to left, var(--primary-color), #5e00a3);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        z-index: 100;
+        transition: all 0.3s;
+        border: 3px solid var(--epl-blue);
+      }
+
+      .help-btn:hover {
+        transform: scale(1.1) rotate(-10deg);
+        background: linear-gradient(to left, var(--secondary-color), #ff2d6d);
+      }
+
+      .help-modal-content {
+        padding: 40px;
+        line-height: 1.8;
+      }
+
+      .help-modal-content h2 {
+        color: var(--primary-color);
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 2rem;
+      }
+
+      .help-modal-content h3 {
+        color: var(--secondary-color);
+        margin: 25px 0 15px;
+        font-size: 1.5rem;
+      }
+
+      .help-modal-content ul {
+        padding-right: 30px;
+        margin-bottom: 20px;
+      }
+
+      .help-modal-content li {
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+      }
+
+      .help-modal-content p {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+      }
+
+      /* Enhanced Random Student Animation with More Suspense */
+      .random-student-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 350px;
+        perspective: 1000px;
+        margin: 30px 0;
+        position: relative;
+      }
+
+      .student-card {
+        width: 280px;
+        height: 350px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.8s;
+      }
+
+      .student-card.spinning {
+        animation: suspenseSpin 3.5s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+      }
+
+      @keyframes suspenseSpin {
+        0% { 
+          transform: rotateY(0deg) scale(1); 
+        }
+        20% { 
+          transform: rotateY(-360deg) scale(1.1); 
+        }
+        40% { 
+          transform: rotateY(-720deg) scale(1.2); 
+        }
+        60% { 
+          transform: rotateY(-1080deg) scale(1.3); 
+        }
+        80% { 
+          transform: rotateY(-1440deg) scale(1.2); 
+        }
+        90% { 
+          transform: rotateY(-1620deg) scale(1.1); 
+        }
+        100% { 
+          transform: rotateY(-1800deg) scale(1); 
+        }
+      }
+
+      .student-card.flipped {
+        transform: rotateY(-180deg);
+      }
+
+      .student-front,
+      .student-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        padding: 30px;
+        text-align: center;
+      }
+
+      .student-front {
+        background: linear-gradient(to left, var(--primary-color), #4a0080);
+        color: white;
+      }
+
+      .student-back {
+        background: linear-gradient(to left, var(--secondary-color), #ff2d6d);
+        color: white;
+        transform: rotateY(-180deg);
+      }
+
+      .student-avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 70px;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        border: 6px solid var(--epl-blue);
+        animation: avatarPulse 3s infinite;
+      }
+
+      @keyframes avatarPulse {
+        0%, 100% { 
+          box-shadow: 0 0 30px rgba(0, 255, 135, 0.7); 
+        }
+        50% { 
+          box-shadow: 0 0 50px rgba(233, 0, 82, 0.9); 
+        }
+      }
+
+      .student-name-display {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .student-points-display {
+        font-size: 1.7rem;
+        font-weight: 700;
+      }
+
+      .random-student-controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .import-export-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      /* Added container styling for student names in New Class Modal */
+      #studentNamesContainer {
+        margin-top: 15px;
+        max-height: 220px;
+        overflow-y: auto;
+        padding-left: 10px;
+      }
+      #studentNamesContainer label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+      #studentNamesContainer input {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 2px solid #ced4da;
+        font-size: 1rem;
+        background: #fff;
+      }
+
+      /* Enhanced Ranking Table - EPL Style */
+      .ranking-container {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .ranking-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .ranking-table th {
+        background: linear-gradient(to left, var(--primary-color), #4a0080);
+        color: white;
+        padding: 20px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1.1rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .ranking-table th:first-child {
+        border-top-right-radius: 15px;
+      }
+
+      .ranking-table th:last-child {
+        border-top-left-radius: 15px;
+      }
+
+      .ranking-table td {
+        padding: 18px 20px;
+        text-align: center;
+        border-bottom: 1px solid #eaeef2;
+        font-weight: 600;
+      }
+
+      .ranking-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .ranking-table tr:nth-child(even) {
+        background-color: #f9fafc;
+      }
+
+      .ranking-table tr:hover {
+        background-color: #f1f5ff;
+        transform: scale(1.01);
+        transition: all 0.2s;
+      }
+
+      .rank-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-weight: 900;
+        font-size: 1.2rem;
+        margin-left: 15px;
+      }
+
+      .rank-1 {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #333;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+      }
+
+      .rank-2 {
+        background: linear-gradient(135deg, #C0C0C0, #A9A9A9);
+        color: #333;
+        box-shadow: 0 0 15px rgba(192, 192, 192, 0.5);
+      }
+
+      .rank-3 {
+        background: linear-gradient(135deg, #CD7F32, #8B4513);
+        color: white;
+        box-shadow: 0 0 15px rgba(205, 127, 50, 0.5);
+      }
+
+      .rank-other {
+        background: #f0f0f0;
+        color: #333;
+      }
+
+      .points-progress {
+        height: 10px;
+        background: #e9ecef;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 5px;
+        position: relative;
+      }
+
+      .points-progress-bar {
+        height: 100%;
+        background: linear-gradient(to left, var(--success), #00cc77);
+        border-radius: 5px;
+        transition: width 1s ease-in-out;
+      }
+
+      .rank-change {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-right: 8px;
+      }
+
+      .rank-up {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .rank-down {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+
+      .rank-same {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      /* Fixed News Bar at Bottom - Now Covers Everything */
+      .news-ticker {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        background: linear-gradient(90deg, var(--primary-color), #4a0080, var(--secondary-color));
+        color: white;
+        padding: 18px 20px;
+        z-index: 9999;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        border-top: 4px solid var(--epl-blue);
+        animation: slideUp 0.5s ease;
+        transition: transform 0.5s ease;
+      }
+
+      .news-ticker.hidden {
+        transform: translateY(100%);
+      }
+
+      @keyframes slideUp {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
+
+      .news-ticker h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.4rem;
+        min-width: 200px;
+        margin-left: 30px;
+        white-space: nowrap;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--epl-blue);
+        text-shadow: 0 0 10px rgba(0, 255, 135, 0.5);
+      }
+
+      .news-ticker-content {
+        flex: 1;
+        overflow: hidden;
+        position: relative;
+        height: 45px;
+        display: flex;
+        align-items: center;
+      }
+
+      .news-item {
+        position: absolute;
+        white-space: nowrap;
+        font-size: 1.3rem;
+        font-weight: 700;
+        animation: ticker 25s linear infinite;
+        padding-left: 50px;
+        opacity: 0;
+        animation-delay: 2s;
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      @keyframes ticker {
+        0% { 
+          transform: translateX(-100%); 
+          opacity: 0;
+        }
+        5% { 
+          opacity: 1;
+        }
+        95% { 
+          opacity: 1;
+        }
+        100% { 
+          transform: translateX(100%); 
+          opacity: 0;
+        }
+      }
+
+      /* Close button for news bar */
+      .news-close-btn {
+        background: var(--secondary-color);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-right: 20px;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        border: 2px solid white;
+        flex-shrink: 0;
+      }
+
+      .news-close-btn:hover {
+        background: white;
+        color: var(--secondary-color);
+        transform: scale(1.1) rotate(-90deg);
+      }
+
+      /* News Show Button - appears when news bar is hidden */
+      .news-show-btn {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 20px;
+        font-weight: 700;
+        cursor: pointer;
+        z-index: 9998;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+        transform: translateY(100%);
+        opacity: 0;
+      }
+
+      .news-show-btn.visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .news-show-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .news-feed {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        max-height: 400px;
+        overflow-y: auto;
+        margin-top: 20px;
+      }
+
+      .news-item-card {
+        background: #f8f9fa;
+        border-right: 4px solid var(--primary-color);
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .news-item-card:hover {
+        background: #e9ecef;
+        transform: translateX(-5px);
+      }
+
+      .news-item-card.new {
+        border-right-color: var(--success);
+        background: #f0fff4;
+      }
+
+      .news-item-card.warning {
+        border-right-color: var(--warning);
+        background: #fffdf0;
+      }
+
+      .news-item-card.danger {
+        border-right-color: var(--danger);
+        background: #fff0f0;
+      }
+
+      .news-item-card.info {
+        border-right-color: var(--info);
+        background: #f0f8ff;
+      }
+
+      .news-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .news-item-time {
+        font-size: 0.85rem;
+        color: #6c757d;
+      }
+
+      .news-item-text {
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      /* Suspense elements for random student */
+      .suspense-dots {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .suspense-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--epl-blue);
+        animation: dotPulse 1.5s infinite;
+      }
+
+      .suspense-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .suspense-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes dotPulse {
+        0%, 100% { 
+          transform: scale(1); 
+          opacity: 0.5;
+        }
+        50% { 
+          transform: scale(1.5); 
+          opacity: 1;
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .tabs {
+          flex-direction: column;
+          border-radius: 15px;
+        }
+
+        .tab {
+          margin-bottom: 8px;
+          border-radius: 15px;
+          padding: 15px;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .epl-teams {
+          flex-direction: column;
+        }
+
+        .epl-team {
+          width: 100%;
+        }
+
+        .epl-vs {
+          margin: 20px 0;
+          width: 100%;
+        }
+
+        .epl-score-display {
+          font-size: 4rem;
+          min-width: 120px;
+          padding: 10px 20px;
+        }
+
+        .epl-controls {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .epl-goal-btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        header h1 {
+          font-size: 2.2rem;
+        }
+
+        .btn-group {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .btn {
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .news-ticker {
+          flex-direction: column;
+          height: auto;
+          padding: 15px;
+          min-height: 110px;
+        }
+
+        .news-ticker h3 {
+          margin-left: 0;
+          margin-bottom: 10px;
+          min-width: auto;
+          font-size: 1.2rem;
+        }
+
+        .news-ticker-content {
+          height: 40px;
+          margin-bottom: 10px;
+        }
+
+        .news-close-btn {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          width: 40px;
+          height: 40px;
+          margin: 0;
+        }
+
+        .news-show-btn {
+          bottom: 10px;
+          left: 10px;
+          padding: 8px 16px;
+          font-size: 0.9rem;
+        }
+
+        .random-student-container {
+          height: 300px;
+        }
+
+        .student-card {
+          width: 250px;
+          height: 300px;
+        }
+
+        body {
+          padding-bottom: 120px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .random-student-controls {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .news-ticker-content {
+          height: 60px;
+        }
+
+        .news-item {
+          white-space: normal;
+          animation: tickerMobile 30s linear infinite;
+        }
+
+        @keyframes tickerMobile {
+          0% { 
+            transform: translateY(100%); 
+            opacity: 0;
+          }
+          5% { 
+            opacity: 1;
+          }
+          95% { 
+            opacity: 1;
+          }
+          100% { 
+            transform: translateY(-100%); 
+            opacity: 0;
+          }
+        }
+      }
+    </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Import File Input -->
+    <input type="file" id="importFileInput" style="display: none;" accept=".json" />
+    
+    <!-- Enhanced EPL Header -->
+    <header>
+      <h1><i class="fas fa-futbol"></i> دوري PPT </h1>
+      <a href="https://facebook.com/pptco" target="_blank"
+        ><i class="fab fa-facebook"></i> صنع بواسطة PPT</a
+      >
+    </header>
+
+    <!-- Preload Screen -->
+    <div id="preload-screen" class="preload-screen">
+      <h2>نظام متابعة اداء الطلاب</h2>
+      <p>
+        تابع تفاعل الطلاب وأدائهم وإنجازاتهم بنظام النقاط .!
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fas fa-star"></i>
+          <h3>نظام نقاط</h3>
+          <p>تابع الأداء بزيادات +1 نقطة    </p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-trophy"></i>
+          <h3>تصنيفات حية</h3>
+          <p>لوائح تصنيف مع أشرطة تقدم متحركة</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-futbol"></i>
+          <h3>تحديات وجهاً لوجه</h3>
+          <p> نتائج مباشرة</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-newspaper"></i>
+          <h3>أخبار الفصل</h3>
+          <p>تحديثات حية عن تقدم الطلاب وإنجازاتهم</p>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button id="loadClassBtn" class="btn btn-info"
+          ><i class="fas fa-folder-open"></i> تحميل فصل</button
+        >
+        <button id="newClassBtn" class="btn btn-success"
+          ><i class="fas fa-plus-circle"></i> فصل جديد</button
+        >
+		<button id="importDataBtn" class="btn btn-warning">
+            <i class="fas fa-file-import"></i> استيراد بيانات
+          </button>
+      </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard">
+      <div class="back-btn" id="backToPreload">
+        <i class="fas fa-arrow-left"></i> العودة للقائمة الرئيسية
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="tabs">
+        <div class="tab active" data-tab="points"
+          ><i class="fas fa-table"></i> جدول النقاط</div
+        >
+        <div class="tab" data-tab="ranking"
+          ><i class="fas fa-trophy"></i> التصنيف</div
+        >
+        <div class="tab" data-tab="scoreboard"
+          ><i class="fas fa-futbol"></i> لوحة النتائج</div
+        >
+        <div class="tab" data-tab="news"
+          ><i class="fas fa-newspaper"></i> الأخبار</div
+        >
+        <div class="tab" data-tab="classes"
+          ><i class="fas fa-users"></i> الفصول</div
+        >
+        <div class="tab" data-tab="random"
+          ><i class="fas fa-random"></i> طالب عشوائي</div
+        >
+      </div>
+
+      <!-- Points Tab -->
+      <div class="tab-content active" id="points-tab">
+        <h2 id="classNameDisplay">نقاط الفصل</h2>
+        <div class="btn-group">
+          <button id="editClassBtn" class="btn btn-warning"
+            ><i class="fas fa-edit"></i> تعديل الفصل</button
+          >
+          <button id="newStudentBtn" class="btn btn-success"
+            ><i class="fas fa-user-plus"></i> إضافة طالب</button
+          >
+          <button id="saveDataBtn" class="btn btn-info"
+            ><i class="fas fa-save"></i> حفظ البيانات</button
+          >
+          <button id="newClassBtn2" class="btn btn-success">
+            <i class="fas fa-plus-circle"></i> فصل جديد
+          </button>
+          <button id="exportDataBtn" class="btn btn-info">
+            <i class="fas fa-file-export"></i> تصدير البيانات
+          </button>
+        </div>
+
+        <table id="pointsTable">
+          <thead>
+            <tr>
+              <th>اسم الطالب</th>
+              <th>إجمالي النقاط</th>
+              <th>التركيز</th>
+              <th>الالتزام</th>
+              <th>الامتحان الشفهي</th>
+              <th>السلوك</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="pointsTableBody">
+            <!-- Students will be added here dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Ranking Tab -->
+      <div class="tab-content" id="ranking-tab">
+        <h2>تصنيف الفصل</h2>
+        <button id="generateRankingBtn" class="btn btn-success">
+          <i class="fas fa-sync-alt"></i> تحديث التصنيف
+        </button>
+
+        <div class="ranking-container">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">الترتيب</th>
+                <th>الطالب</th>
+                <th style="width: 150px;">النقاط</th>
+                <th style="width: 200px;">التقدم</th>
+                <th style="width: 100px;">التغيير</th>
+              </tr>
+            </thead>
+            <tbody id="rankingTableBody">
+              <!-- Ranking will be added here dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Scoreboard Tab -->
+      <div class="tab-content" id="scoreboard-tab">
+        <div class="class-selector">
+          <label for="scoreboardClassSelector">اختر الفصل:</label>
+          <select id="scoreboardClassSelector">
+            <option value="">اختر فصل</option>
+          </select>
+        </div>
+
+        <div class="epl-scoreboard">
+          <div class="epl-header">دوري أبطال الفصل الدراسي</div>
+
+          <div class="epl-teams">
+            <div class="epl-team">
+              <div class="epl-team-logo">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="epl-team-name" id="eplPlayer1Name">اللاعب 1</div>
+            </div>
+
+            <div class="epl-vs">مقابل</div>
+
+            <div class="epl-team">
+              <div class="epl-team-logo">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="epl-team-name" id="eplPlayer2Name">اللاعب 2</div>
+            </div>
+          </div>
+
+          <div class="epl-score">
+            <div class="epl-score-display" id="eplPlayer1Score">0</div>
+            <div class="epl-colon">:</div>
+            <div class="epl-score-display" id="eplPlayer2Score">0</div>
+          </div>
+
+          <div class="epl-controls">
+            <button id="goalPlayer1Btn" class="epl-goal-btn" onclick="updateEplScore(1, 1)">
+              <i class="fas fa-plus"></i> هدف للاعب 1
+            </button>
+            <button id="goalPlayer2Btn" class="epl-goal-btn" onclick="updateEplScore(2, 1)">
+              <i class="fas fa-plus"></i> هدف للاعب 2
+            </button>
+            <button class="epl-goal-btn" onclick="updateEplScore(1, -1)">
+              <i class="fas fa-undo"></i> تراجع عن هدف 1
+            </button>
+            <button class="epl-goal-btn" onclick="updateEplScore(2, -1)">
+              <i class="fas fa-undo"></i> تراجع عن هدف 2
+            </button>
+          </div>
+
+          <div class="epl-points-control">
+            <div class="epl-points-input">
+              <label for="eplPointsToAward">النقاط الممنوحة:</label>
+              <input
+                type="number"
+                id="eplPointsToAward"
+                min="1"
+                max="100"
+                value="5"
+              />
+            </div>
+          </div>
+
+          <div style="text-align: center">
+            <button class="epl-end-btn" id="eplEndMatchBtn">
+              <i class="fas fa-flag-checkered"></i> إنهاء المباراة وإضافة النقاط
+            </button>
+          </div>
+        </div>
+
+        <div class="player-selector">
+          <div class="form-group">
+            <label for="player1Select">اللاعب 1:</label>
+            <select id="player1Select" class="form-control">
+              <option value="">اختر اللاعب 1</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="player2Select">اللاعب 2:</label>
+            <select id="player2Select" class="form-control">
+              <option value="">اختر اللاعب 2</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- News Feed Tab -->
+      <div class="tab-content" id="news-tab">
+        <h2><i class="fas fa-newspaper"></i> أخبار الفصل الدراسي</h2>
+        <p>أحدث التحديثات حول تقدم الطلاب وأنشطة الفصل</p>
+        
+        <button id="clearNewsBtn" class="btn btn-danger" style="margin-bottom: 15px;">
+          <i class="fas fa-trash"></i> مسح جميع الأخبار
+        </button>
+        
+        <div class="news-feed" id="newsFeed">
+          <!-- News items will be added here dynamically -->
+          <div class="news-item-card new">
+            <div class="news-item-header">
+              <strong>مرحباً بك في دوري الفصل الدراسي الممتاز!</strong>
+              <span class="news-item-time">الآن</span>
+            </div>
+            <div class="news-item-text">
+              بدأت المنافسة! تابع النقاط وتنافس في التحديات وتسلق التصنيفات!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classes Tab -->
+      <div class="tab-content" id="classes-tab">
+        <h2>إدارة الفصول</h2>
+        <button id="newClassBtn3" class="btn btn-success">
+          <i class="fas fa-plus-circle"></i> إنشاء فصل جديد
+        </button>
+
+        <div class="import-export-buttons">
+          <button id="exportDataBtn2" class="btn btn-info">
+            <i class="fas fa-file-export"></i> تصدير جميع البيانات
+          </button>
+          <button id="importDataBtn2" class="btn btn-warning">
+            <i class="fas fa-file-import"></i> استيراد بيانات
+          </button>
+        </div>
+
+        <table id="classesTable">
+          <thead>
+            <tr>
+              <th>اسم الفصل</th>
+              <th>الطلاب</th>
+              <th>الأفضل أداءً</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="classesTableBody">
+            <!-- Classes will be added here dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Random Student Tab -->
+      <div class="tab-content" id="random-tab">
+        <h2>أداة اختيار طالب عشوائي</h2>
+        <p>انقر على الزر لاختيار طالب عشوائي مع رسوم متحركة مشوقة!</p>
+
+        <div class="random-student-container">
+          <div class="student-card" id="studentCard">
+            <div class="student-front">
+              <div class="student-avatar"><i class="fas fa-question"></i></div>
+              <div style="margin-bottom: 20px; font-size: 1.2rem; font-weight: 600;">
+                استعد للاختيار...
+              </div>
+              <div class="suspense-dots">
+                <div class="suspense-dot"></div>
+                <div class="suspense-dot"></div>
+                <div class="suspense-dot"></div>
+              </div>
+              <div style="margin-top: 20px; font-size: 0.9rem; color: rgba(255,255,255,0.8);">
+                <i class="fas fa-info-circle"></i> ستدور العجلة 5 مرات قبل الكشف!
+              </div>
+            </div>
+            <div class="student-back">
+              <div class="student-avatar" id="randomStudentAvatar">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="student-name-display" id="randomStudentName">
+                اسم الطالب
+              </div>
+              <div class="student-points-display" id="randomStudentPoints">
+                النقاط: 0
+              </div>
+              <div id="randomStudentRank" style="margin-top: 10px; font-size: 1.2rem; font-weight: 600;">
+                الترتيب: --
+              </div>
+              <div id="randomStudentStreak" style="margin-top: 5px; font-size: 1rem; color: rgba(255,255,255,0.9);">
+                <!-- Streak info will be added here -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="random-student-controls">
+          <button id="pickRandomBtn" class="btn btn-success">
+            <i class="fas fa-random"></i> دوران واختيار طالب
+          </button>
+          <button id="flipCardBtn" class="btn btn-info">
+            <i class="fas fa-sync-alt"></i> قلب البطاقة
+          </button>
+          <button id="awardRandomBtn" class="btn btn-warning">
+            <i class="fas fa-gift"></i> منح 3 نقاط
+          </button>
+          <button id="askQuestionBtn" class="btn btn-primary">
+            <i class="fas fa-question-circle"></i> طرح سؤال
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Class Modal -->
+    <div id="newClassModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>إنشاء فصل جديد</h2>
+        <div class="form-group">
+          <label for="newClassName">اسم الفصل:</label>
+          <input
+            type="text"
+            id="newClassName"
+            class="form-control"
+            placeholder="أدخل اسم الفصل"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="studentCount">عدد الطلاب:</label>
+          <input
+            type="number"
+            id="studentCount"
+            class="form-control"
+            min="1"
+            max="50"
+            placeholder="أدخل عدد الطلاب"
+            required
+          />
+        </div>
+        <div id="studentNamesContainer"></div>
+        <div class="form-group password-field">
+          <label for="classPassword">كلمة المرور (اختياري):</label>
+          <input
+            type="password"
+            id="classPassword"
+            class="form-control"
+            placeholder="اتركه فارغاً إذا لا تريد كلمة مرور"
+          />
+          <i class="fas fa-eye" id="togglePassword"></i>
+        </div>
+        <button id="createClassBtn" class="btn btn-success btn-block">
+          <i class="fas fa-plus-circle"></i> إنشاء الفصل
+        </button>
+      </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>إضافة طالب جديد</h2>
+        <div class="form-group">
+          <label for="newStudentName">اسم الطالب:</label>
+          <input
+            type="text"
+            id="newStudentName"
+            class="form-control"
+            placeholder="أدخل اسم الطالب"
+            required
+          />
+        </div>
+        <button id="confirmAddStudentBtn" class="btn btn-success btn-block">
+          <i class="fas fa-user-plus"></i> إضافة الطالب
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="editStudentModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>تعديل اسم الطالب</h2>
+        <div class="form-group">
+          <label for="editStudentName">اسم الطالب:</label>
+          <input type="text" id="editStudentName" class="form-control" required />
+        </div>
+        <button id="confirmEditStudentBtn" class="btn btn-success btn-block">
+          <i class="fas fa-save"></i> حفظ التغييرات
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Class Modal -->
+    <div id="editClassModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>تعديل الفصل</h2>
+        <div class="form-group">
+          <label for="editClassName">اسم الفصل:</label>
+          <input type="text" id="editClassName" class="form-control" required />
+        </div>
+        <div class="form-group password-field">
+          <label for="editClassPassword"
+            >تغيير كلمة المرور (اتركه فارغاً للحفاظ على الحالي):</label
+          >
+          <input
+            type="password"
+            id="editClassPassword"
+            class="form-control"
+            placeholder="أدخل كلمة المرور الجديدة"
+          />
+          <i class="fas fa-eye" id="toggleEditPassword"></i>
+        </div>
+        <div class="btn-group">
+          <button id="confirmEditClassBtn" class="btn btn-success">
+            <i class="fas fa-save"></i> حفظ التغييرات
+          </button>
+          <button id="deleteClassBtn" class="btn btn-danger">
+            <i class="fas fa-trash-alt"></i> حذف الفصل
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>أدخل كلمة المرور</h2>
+        <div class="form-group password-field">
+          <label for="inputPassword">كلمة المرور:</label>
+          <input type="password" id="inputPassword" class="form-control" required />
+          <i class="fas fa-eye" id="toggleInputPassword"></i>
+        </div>
+        <button id="confirmPasswordBtn" class="btn btn-success btn-block">
+          <i class="fas fa-unlock"></i> تأكيد
+        </button>
+      </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="help-modal-content">
+          <h2><i class="fas fa-info-circle"></i> دليل دوري الفصل الدراسي الممتاز</h2>
+
+          <h3>بدء الاستخدام</h3>
+          <ul>
+            <li>أنشئ فصلًا جديدًا باستخدام زر "فصل جديد"</li>
+            <li>أضف طلابًا إلى فصلك</li>
+            <li>
+              تابع النقاط في فئات مختلفة: التركيز، الالتزام، الامتحان الشفهي، والسلوك
+            </li>
+          </ul>
+
+          <h3>إدارة النقاط</h3>
+          <ul>
+            <li>انقر على زر <strong>+1</strong> لإضافة نقاط في فئة محددة</li>
+            <li>انقر على زر <strong>-1</strong> لإزالة النقاط</li>
+            <li>يتم حساب النقاط الإجمالية تلقائيًا</li>
+            <li>تحقق من الأخبار للحصول على تحديثات عن تقدم الطلاب</li>
+          </ul>
+
+          <h3>منافسات على غرار الدوري الإنجليزي</h3>
+          <ul>
+            <li>اختر طالبين لمنافسة وجهاً لوجه</li>
+            <li>استخدم أزرار الهدف لتحديث النتائج</li>
+            <li>اضبط النقاط الممنوحة للفائز (الافتراضي هو 5)</li>
+            <li>انقر على "إنهاء المباراة" لإضافة النقاط لإجمالي الفائز</li>
+          </ul>
+
+          <h3>التصنيفات والأخبار</h3>
+          <ul>
+            <li>يعرض جدول التصنيف لوائح تصنيف على غرار الدوري الإنجليزي</li>
+            <li>توفر الأخبار تحديثات حية عن أنشطة الفصل</li>
+            <li>تابع تقدم الطلاب بأشرطة التقدم المرئية</li>
+          </ul>
+
+          <h3>أداة اختيار طالب عشوائي</h3>
+          <ul>
+            <li>استخدم علامة تبويب الطالب العشوائي لاختيار طالب للاستجواب</li>
+            <li>انقر على "دوران واختيار طالب" لاختيار عشوائي مشوق</li>
+            <li>اقلب البطاقة لرؤية تفاصيل الطالب</li>
+            <li>امنح النقاط مباشرة للطالب المختار</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">تم حفظ البيانات بنجاح!</div>
+
+    <!-- Fixed News Bar at Bottom - Now Covers Everything -->
+    <div class="news-ticker" id="newsTicker">
+      <h3><i class="fas fa-newspaper"></i> أخبار الفصل</h3>
+      <div class="news-ticker-content">
+        <div class="news-item" id="tickerNews">مرحبًا بك في دوري الفصل الدراسي الممتاز! ابدأ بتتبع النقاط لترى أخبارًا مثيرة هنا!</div>
+      </div>
+      <button class="news-close-btn" id="closeNewsBtn" title="تبديل شريط الأخبار">
+        <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+
+    <!-- Show News Button (appears when news bar is hidden) -->
+    <button class="news-show-btn" id="showNewsBtn">
+      <i class="fas fa-newspaper"></i> عرض الأخبار
+    </button>
+
+    <!-- Help Button -->
+    <div class="help-btn" id="helpBtn">
+      <i class="fas fa-question"></i>
+    </div>
+  </div>
+
+  <script>
+    // Global variables
+    let classes = JSON.parse(localStorage.getItem("classroomPointsClasses")) || [];
+    let currentClass = null;
+    let currentTab = "points";
+    let scoreboardPoints = { player1: 0, player2: 0 };
+    let selectedStudents = { player1: null, player2: null };
+    let currentEditStudentId = null;
+    let previousRankings = {};
+    let newsItems = JSON.parse(localStorage.getItem("classroomNews")) || [];
+    let newsTickerInterval = null;
+    let currentNewsIndex = 0;
+    let studentStreaks = JSON.parse(localStorage.getItem("studentStreaks")) || {};
+    let studentLastNews = {}; // Track last news for each student to avoid duplicates
+    let smartNewsCache = []; // Cache for smart news items
+    let lastSmartNewsUpdate = 0;
+
+    // Enhanced news templates with smart, contextual statements - Translated to Arabic
+    const smartNewsTemplates = {
+      // Competitive ranking news
+      rankChallenge: [
+        "{student} يحتاج {points} نقاط لتجاوز {target} في المركز {targetRank}!",
+        "فقط {points} نقطة تفصل {student} عن {target} في التصنيف!",
+        "{student} يقترب من {target}! بقي {points} نقاط فقط!",
+        "المعركة على المركز {targetRank} تزداد حرارة! {student} يتبع {target} بـ {points} نقاط."
+      ],
+      
+      // Performance encouragement
+      encouragement: [
+        "عمل رائع {student}! استمر في العمل الممتاز!",
+        "أداء ممتاز من {student} اليوم!",
+        "{student} يظهر تحسناً مذهلاً!",
+        "أحسنت {student}! مجهودك يؤتي ثماره!",
+        "جهد مثير للإعجاب من {student}!"
+      ],
+      
+      // Milestone approaching
+      milestoneApproach: [
+        "{student} يحتاج فقط {points} نقاط للوصول إلى {milestone} نقطة!",
+        "كاد أن يصل! {student} يحتاج {points} نقاط إضافية لبلوغ {milestone}!",
+        "{student} يقترب من معلم {milestone} نقطة!"
+      ],
+      
+      // Streak news
+      streakNews: [
+        "{student} على سلسلة {streak} يوم من النقاط! اتساق مذهل!",
+        "سلسلة حارة! {student} حصل على نقاط لـ {streak} أيام متتالية.",
+        "{student} يحافظ على الحضور المثالي بسلسلة {streak} أيام!"
+      ],
+      
+      // Category-specific news
+      categoryFocus: [
+        "{student} يتفوق في {category}! استمر في التركيز على نقاط قوتك!",
+        "تحسن رائع في {category} من قبل {student}!",
+        "{student} يظهر مهارات قوية في {category} اليوم!"
+      ],
+      
+      // Competition news
+      competitionNews: [
+        "سباق المركز الأول يشتغل بين {student1} و {student2}!",
+        "فقط {points} نقاط تفصل أفضل {count} طلاب!",
+        "الترتيب يصبح تنافسياً! الجميع يرفع مستوى أدائه!"
+      ],
+      
+      // Improvement news
+      improvement: [
+        "{student} حصل على {points} نقطة منذ الأسبوع الماضي! تقدم رائع!",
+        "{student} يتسلق التصنيفات بسرعة! صعد {ranks} مراكز هذا الأسبوع!",
+        "يا له من عودة! {student} حصل على {points} نقطة اليوم!"
+      ]
+    };
+
+    // Category names for news - Translated to Arabic
+    const categoryNames = {
+      concentration: "التركيز",
+      commitment: "الالتزام",
+      oralExam: "الامتحان الشفهي",
+      behavior: "السلوك",
+      competitionPoints: "المنافسة"
+    };
+
+    // DOM Elements
+    const preloadScreen = document.getElementById("preload-screen");
+    const dashboard = document.getElementById("dashboard");
+    const loadClassBtn = document.getElementById("loadClassBtn");
+    const newClassBtn = document.getElementById("newClassBtn");
+    const backToPreloadBtn = document.getElementById("backToPreload");
+    const classNameDisplay = document.getElementById("classNameDisplay");
+    const editClassBtn = document.getElementById("editClassBtn");
+    const newStudentBtn = document.getElementById("newStudentBtn");
+    const saveDataBtn = document.getElementById("saveDataBtn");
+    const pointsTableBody = document.getElementById("pointsTableBody");
+    const rankingTableBody = document.getElementById("rankingTableBody");
+    const generateRankingBtn = document.getElementById("generateRankingBtn");
+    const scoreboardClassSelector = document.getElementById("scoreboardClassSelector");
+    const player1Select = document.getElementById("player1Select");
+    const player2Select = document.getElementById("player2Select");
+    const newClassBtn2 = document.getElementById("newClassBtn2");
+    const newClassBtn3 = document.getElementById("newClassBtn3");
+    const classesTableBody = document.getElementById("classesTableBody");
+    const notification = document.getElementById("notification");
+    const eplEndMatchBtn = document.getElementById("eplEndMatchBtn");
+    const helpBtn = document.getElementById("helpBtn");
+    const exportDataBtn = document.getElementById("exportDataBtn");
+    const importDataBtn = document.getElementById("importDataBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const pickRandomBtn = document.getElementById("pickRandomBtn");
+    const flipCardBtn = document.getElementById("flipCardBtn");
+    const studentCard = document.getElementById("studentCard");
+    const goalPlayer1Btn = document.getElementById("goalPlayer1Btn");
+    const goalPlayer2Btn = document.getElementById("goalPlayer2Btn");
+    const awardRandomBtn = document.getElementById("awardRandomBtn");
+    const askQuestionBtn = document.getElementById("askQuestionBtn");
+    const newsFeed = document.getElementById("newsFeed");
+    const tickerNews = document.getElementById("tickerNews");
+    const newsTicker = document.getElementById("newsTicker");
+    const closeNewsBtn = document.getElementById("closeNewsBtn");
+    const clearNewsBtn = document.getElementById("clearNewsBtn");
+    const showNewsBtn = document.getElementById("showNewsBtn");
+
+    // Modal elements
+    const newClassModal = document.getElementById("newClassModal");
+    const addStudentModal = document.getElementById("addStudentModal");
+    const editStudentModal = document.getElementById("editStudentModal");
+    const editClassModal = document.getElementById("editClassModal");
+    const passwordModal = document.getElementById("passwordModal");
+    const helpModal = document.getElementById("helpModal");
+
+    // Modal buttons
+    const createClassBtn = document.getElementById("createClassBtn");
+    const confirmAddStudentBtn = document.getElementById("confirmAddStudentBtn");
+    const confirmEditStudentBtn = document.getElementById("confirmEditStudentBtn");
+    const confirmEditClassBtn = document.getElementById("confirmEditClassBtn");
+    const deleteClassBtn = document.getElementById("deleteClassBtn");
+    const confirmPasswordBtn = document.getElementById("confirmPasswordBtn");
+
+    // Close buttons
+    const closeButtons = document.querySelectorAll(".close");
+
+    // Tab elements
+    const tabs = document.querySelectorAll(".tab");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    // Password toggles
+    const togglePassword = document.getElementById("togglePassword");
+    const toggleEditPassword = document.getElementById("toggleEditPassword");
+    const toggleInputPassword = document.getElementById("toggleInputPassword");
+
+    // New class modal dynamic student names container
+    const studentNamesContainer = document.getElementById("studentNamesContainer");
+    const studentCountInput = document.getElementById("studentCount");
+    const newClassNameInput = document.getElementById("newClassName");
+    const classPasswordInput = document.getElementById("classPassword");
+
+    // Initialize the app
+    document.addEventListener("DOMContentLoaded", function () {
+      // Check if there are any classes
+      classes = JSON.parse(localStorage.getItem("classroomPointsClasses")) || [];
+      newsItems = JSON.parse(localStorage.getItem("classroomNews")) || [];
+      studentStreaks = JSON.parse(localStorage.getItem("studentStreaks")) || {};
+      studentLastNews = JSON.parse(localStorage.getItem("studentLastNews")) || {};
+
+      // Initialize previous rankings from localStorage
+      previousRankings = JSON.parse(localStorage.getItem("previousRankings")) || {};
+
+      if (classes.length > 0) {
+        preloadScreen.style.display = "block";
+        dashboard.style.display = "none";
+      } else {
+        preloadScreen.style.display = "block";
+      }
+
+      // Initialize news bar visibility
+      const newsBarHidden = localStorage.getItem("newsBarHidden") === "true";
+      if (newsBarHidden) {
+        newsTicker.classList.add("hidden");
+        showNewsBtn.classList.add("visible");
+      }
+
+      // Start news ticker
+      startNewsTicker();
+      updateNewsFeed();
+
+      setupEventListeners();
+    });
+
+    function setupEventListeners() {
+      // Preload screen buttons
+      loadClassBtn.addEventListener("click", function () {
+        if (classes.length > 0) {
+          showClassesTab();
+        } else {
+          showNotification(
+            "لا توجد فصول متاحة. يرجى إنشاء فصل جديد أولاً.",
+            "danger"
+          );
+        }
+      });
+
+      newClassBtn.addEventListener("click", showNewClassModal);
+      newClassBtn2.addEventListener("click", showNewClassModal);
+      newClassBtn3.addEventListener("click", showNewClassModal);
+
+      // Back button
+      backToPreloadBtn.addEventListener("click", function () {
+        dashboard.style.display = "none";
+        preloadScreen.style.display = "block";
+        saveData();
+      });
+
+      // Edit class button
+      editClassBtn.addEventListener("click", showEditClassModal);
+
+      // New student button
+      newStudentBtn.addEventListener("click", function () {
+        document.getElementById("newStudentName").value = "";
+        addStudentModal.style.display = "block";
+      });
+
+      // Save data button
+      saveDataBtn.addEventListener("click", function () {
+        saveData();
+        showNotification("تم حفظ البيانات بنجاح!", "success");
+        generateNewsItem("النظام", "تم حفظ جميع بيانات الفصل الدراسي.", "info");
+      });
+
+      // Generate ranking button
+      generateRankingBtn.addEventListener("click", generateRanking);
+
+      // Scoreboard buttons
+      eplEndMatchBtn.addEventListener("click", endEplMatch);
+
+      // Help button
+      helpBtn.addEventListener("click", function () {
+        helpModal.style.display = "block";
+      });
+
+      // Import/Export buttons
+      exportDataBtn.addEventListener("click", exportData);
+      importDataBtn.addEventListener("click", function () {
+        importFileInput.click();
+      });
+      importFileInput.addEventListener("change", importData);
+
+      // Random student buttons
+      pickRandomBtn.addEventListener("click", pickRandomStudent);
+      flipCardBtn.addEventListener("click", function () {
+        studentCard.classList.toggle("flipped");
+      });
+      
+      awardRandomBtn.addEventListener("click", function() {
+        awardRandomStudentPoint(3);
+      });
+      
+      askQuestionBtn.addEventListener("click", askRandomStudentQuestion);
+
+      // News toggle button (close button)
+      closeNewsBtn.addEventListener("click", function() {
+        newsTicker.classList.add("hidden");
+        showNewsBtn.classList.add("visible");
+        localStorage.setItem("newsBarHidden", "true");
+      });
+      
+      // Show news button
+      showNewsBtn.addEventListener("click", function() {
+        newsTicker.classList.remove("hidden");
+        showNewsBtn.classList.remove("visible");
+        localStorage.setItem("newsBarHidden", "false");
+      });
+      
+      clearNewsBtn.addEventListener("click", clearAllNews);
+
+      // Modal buttons
+      createClassBtn.addEventListener("click", createNewClass);
+      confirmAddStudentBtn.addEventListener("click", addNewStudent);
+      confirmEditStudentBtn.addEventListener("click", editStudentName);
+      confirmEditClassBtn.addEventListener("click", editCurrentClass);
+      deleteClassBtn.addEventListener("click", deleteCurrentClass);
+      confirmPasswordBtn.addEventListener("click", checkPassword);
+
+      // Password toggles
+      togglePassword.addEventListener("click", function () {
+        togglePasswordVisibility("classPassword", togglePassword);
+      });
+
+      toggleEditPassword.addEventListener("click", function () {
+        togglePasswordVisibility("editClassPassword", toggleEditPassword);
+      });
+
+      toggleInputPassword.addEventListener("click", function () {
+        togglePasswordVisibility("inputPassword", toggleInputPassword);
+      });
+
+      // Close modals when clicking X
+      closeButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          this.closest(".modal").style.display = "none";
+        });
+      });
+
+      // Close modals when clicking outside
+      window.addEventListener("click", function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.style.display = "none";
+        }
+      });
+
+      // Tab switching
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", function () {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tabContents.forEach((c) => c.classList.remove("active"));
+
+          this.classList.add("active");
+          currentTab = this.dataset.tab;
+          const tabContent = document.getElementById(`${this.dataset.tab}-tab`);
+          tabContent.classList.add("active");
+
+          if (currentTab === "ranking") {
+            generateRanking();
+          } else if (currentTab === "classes") {
+            loadClassesTable();
+          } else if (currentTab === "scoreboard") {
+            loadScoreboardClassSelector();
+          } else if (currentTab === "news") {
+            updateNewsFeed();
+          }
+        });
+      });
+
+      scoreboardClassSelector.addEventListener("change", function () {
+        const classId = this.value;
+        if (classId) {
+          loadScoreboardStudents(classId);
+        } else {
+          // Reset player selects if no class selected
+          player1Select.innerHTML = '<option value="">اختر اللاعب 1</option>';
+          player2Select.innerHTML = '<option value="">اختر اللاعب 2</option>';
+          resetScoreboard();
+        }
+      });
+
+      // Player selectors - update scoreboard player names and goal buttons text
+      player1Select.addEventListener("change", function () {
+        selectedStudents.player1 = this.value;
+        const student = getCurrentClassStudent(this.value);
+        if (student) {
+          document.getElementById("eplPlayer1Name").textContent = student.name;
+          document.getElementById("eplPlayer1Score").textContent = "0";
+          scoreboardPoints.player1 = 0;
+          goalPlayer1Btn.innerHTML = `<i class="fas fa-plus"></i> هدف لـ ${student.name}`;
+        } else {
+          document.getElementById("eplPlayer1Name").textContent = "اللاعب 1";
+          document.getElementById("eplPlayer1Score").textContent = "0";
+          scoreboardPoints.player1 = 0;
+          goalPlayer1Btn.innerHTML = '<i class="fas fa-plus"></i> هدف للاعب 1';
+        }
+      });
+
+      player2Select.addEventListener("change", function () {
+        selectedStudents.player2 = this.value;
+        const student = getCurrentClassStudent(this.value);
+        if (student) {
+          document.getElementById("eplPlayer2Name").textContent = student.name;
+          document.getElementById("eplPlayer2Score").textContent = "0";
+          scoreboardPoints.player2 = 0;
+          goalPlayer2Btn.innerHTML = `<i class="fas fa-plus"></i> هدف لـ ${student.name}`;
+        } else {
+          document.getElementById("eplPlayer2Name").textContent = "اللاعب 2";
+          document.getElementById("eplPlayer2Score").textContent = "0";
+          scoreboardPoints.player2 = 0;
+          goalPlayer2Btn.innerHTML = '<i class="fas fa-plus"></i> هدف للاعب 2';
+        }
+      });
+
+      // Dynamically generate student name inputs in New Class modal when studentCount changes
+      studentCountInput.addEventListener("input", function () {
+        generateStudentNameInputs();
+      });
+
+      // Auto-save every 30 seconds
+      setInterval(function () {
+        saveData();
+      }, 30000);
+    }
+
+    // Generate student name input fields dynamically in New Class modal
+    function generateStudentNameInputs() {
+      studentNamesContainer.innerHTML = "";
+      let count = parseInt(studentCountInput.value);
+      if (isNaN(count) || count <= 0) return;
+      if (count > 50) {
+        studentCountInput.value = 50;
+        count = 50;
+        showNotification("الحد الأقصى 50 طالب لكل فصل", "warning");
+      }
+      for (let i = 1; i <= count; i++) {
+        const label = document.createElement("label");
+        label.textContent = `اسم الطالب ${i}:`;
+        label.setAttribute("for", "studentNameInput" + i);
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = "studentNameInput" + i;
+        input.className = "form-control";
+        input.placeholder = `أدخل اسم الطالب ${i}`;
+        studentNamesContainer.appendChild(label);
+        studentNamesContainer.appendChild(input);
+      }
+    }
+
+    function getCurrentClassStudent(studentId) {
+      if (!currentClass) return null;
+      return currentClass.students.find((s) => s.id === studentId);
+    }
+
+    function showClassesTab() {
+      preloadScreen.style.display = "none";
+      dashboard.style.display = "block";
+      currentTab = "classes";
+
+      tabs.forEach((t) => t.classList.remove("active"));
+      tabContents.forEach((c) => c.classList.remove("active"));
+
+      document.querySelector('.tab[data-tab="classes"]').classList.add("active");
+      document.getElementById("classes-tab").classList.add("active");
+
+      loadClassesTable();
+    }
+
+    function showNewClassModal() {
+      newClassNameInput.value = "";
+      studentCountInput.value = "";
+      studentNamesContainer.innerHTML = "";
+      classPasswordInput.value = "";
+      newClassModal.style.display = "block";
+    }
+
+    function showEditClassModal() {
+      if (!currentClass) return;
+
+      document.getElementById("editClassName").value = currentClass.name;
+      document.getElementById("editClassPassword").value = "";
+      editClassModal.style.display = "block";
+    }
+
+    function showEditStudentModal(studentId) {
+      if (!currentClass) return;
+
+      const student = currentClass.students.find((s) => s.id === studentId);
+      if (!student) return;
+
+      document.getElementById("editStudentName").value = student.name;
+      currentEditStudentId = studentId;
+      editStudentModal.style.display = "block";
+    }
+
+    function createNewClass() {
+      const className = newClassNameInput.value.trim();
+      const studentCount = parseInt(studentCountInput.value);
+      const password = classPasswordInput.value.trim();
+
+      if (!className || isNaN(studentCount)) {
+        showNotification(
+          "الرجاء إدخال اسم فصل صحيح وعدد الطلاب",
+          "danger"
+        );
+        return;
+      }
+
+      // Gather student names from inputs
+      const studentNameInputs = studentNamesContainer.querySelectorAll("input");
+      if (studentNameInputs.length !== studentCount) {
+        showNotification(
+          "الرجاء إدخال جميع أسماء الطلاب وفقًا للعدد المحدد",
+          "danger"
+        );
+        return;
+      }
+
+      // Verify no empty student names
+      for (let input of studentNameInputs) {
+        if (input.value.trim() === "") {
+          showNotification("الرجاء إدخال جميع أسماء الطلاب، لا يمكن ترك أي منها فارغًا", "danger");
+          return;
+        }
+      }
+
+      // New class object
+      const newClass = {
+        id: Date.now().toString(),
+        name: className,
+        password: password || null,
+        students: [],
+        createdAt: new Date().toISOString(),
+        news: []
+      };
+
+      // Add students with entered names
+      let timestampBase = Date.now();
+      studentNameInputs.forEach((input, idx) => {
+        newClass.students.push({
+          id: timestampBase.toString() + idx,
+          name: input.value.trim(),
+          points: 0,
+          competitionPoints: 0,
+          concentration: 0,
+          commitment: 0,
+          oralExam: 0,
+          behavior: 0,
+          previousRank: null,
+          lastActivity: new Date().toISOString()
+        });
+      });
+
+      classes.push(newClass);
+      saveData();
+      showNotification("تم إنشاء الفصل بنجاح!", "success");
+      
+      // Generate news item
+      generateNewsItem("النظام", `تم إنشاء فصل جديد "${className}" مع ${studentCount} طلاب. لتبدأ الألعاب!`, "info");
+
+      loadClass(newClass.id);
+
+      newClassModal.style.display = "none";
+      preloadScreen.style.display = "none";
+      dashboard.style.display = "block";
+    }
+
+    function addNewStudent() {
+      if (!currentClass) return;
+
+      const studentName = document.getElementById("newStudentName").value.trim();
+
+      if (!studentName) {
+        showNotification("الرجاء إدخال اسم الطالب", "danger");
+        return;
+      }
+
+      currentClass.students.push({
+        id: Date.now().toString(),
+        name: studentName,
+        points: 0,
+        competitionPoints: 0,
+        concentration: 0,
+        commitment: 0,
+        oralExam: 0,
+        behavior: 0,
+        previousRank: null,
+        lastActivity: new Date().toISOString()
+      });
+
+      saveData();
+      loadPointsTable();
+      showNotification("تمت إضافة الطالب بنجاح!", "success");
+      
+      // Generate news item
+      generateNewsItem("النظام", `طالب جديد "${studentName}" ينضم إلى ${currentClass.name}. أهلاً بك!`, "info");
+      
+      addStudentModal.style.display = "none";
+    }
+
+    function editStudentName() {
+      if (!currentClass || !currentEditStudentId) return;
+
+      const newName = document.getElementById("editStudentName").value.trim();
+
+      if (!newName) {
+        showNotification("الرجاء إدخال اسم طالب صحيح", "danger");
+        return;
+      }
+
+      const student = currentClass.students.find(
+        (s) => s.id === currentEditStudentId
+      );
+      if (student) {
+        const oldName = student.name;
+        student.name = newName;
+        saveData();
+        loadPointsTable();
+        showNotification("تم تحديث اسم الطالب بنجاح!", "success");
+        
+        // Generate news item
+        generateNewsItem("النظام", `تم تغيير اسم الطالب من "${oldName}" إلى "${newName}".`, "info");
+        
+        editStudentModal.style.display = "none";
+      }
+    }
+
+    function editCurrentClass() {
+      if (!currentClass) return;
+
+      const newName = document.getElementById("editClassName").value.trim();
+      const newPassword = document.getElementById("editClassPassword").value.trim();
+
+      if (!newName) {
+        showNotification("الرجاء إدخال اسم فصل صحيح", "danger");
+        return;
+      }
+
+      const oldName = currentClass.name;
+      currentClass.name = newName;
+
+      if (newPassword) {
+        currentClass.password = newPassword;
+      }
+
+      saveData();
+      loadClass(currentClass.id);
+      showNotification("تم تحديث الفصل بنجاح!", "success");
+      
+      // Generate news item
+      generateNewsItem("النظام", `تم تغيير اسم الفصل من "${oldName}" إلى "${newName}".`, "info");
+      
+      editClassModal.style.display = "none";
+    }
+
+    function deleteCurrentClass() {
+      if (
+        !currentClass ||
+        !confirm("هل أنت متأكد من رغبتك في حذف هذا الفصل؟ لا يمكن التراجع عن هذا الإجراء.")
+      ) {
+        return;
+      }
+
+      const className = currentClass.name;
+      classes = classes.filter((c) => c.id !== currentClass.id);
+      saveData();
+      showNotification("تم حذف الفصل بنجاح!", "success");
+      
+      // Generate news item
+      generateNewsItem("النظام", `تم حذف الفصل "${className}".`, "danger");
+
+      dashboard.style.display = "none";
+      preloadScreen.style.display = "block";
+      editClassModal.style.display = "none";
+    }
+
+    function checkPassword() {
+      const classId = this.dataset.classId;
+      const inputPassword = document.getElementById("inputPassword").value;
+
+      const classToLoad = classes.find((c) => c.id === classId);
+
+      if (!classToLoad) {
+        showNotification("الفصل غير موجود", "danger");
+        passwordModal.style.display = "none";
+        return;
+      }
+
+      if (classToLoad.password && classToLoad.password !== inputPassword) {
+        showNotification("كلمة المرور غير صحيحة", "danger");
+        return;
+      }
+
+      loadClass(classId);
+      showNotification("تم تحميل الفصل بنجاح!", "success");
+      passwordModal.style.display = "none";
+      preloadScreen.style.display = "none";
+      dashboard.style.display = "block";
+    }
+
+    function loadClass(classId) {
+      currentClass = classes.find((c) => c.id === classId);
+
+      if (!currentClass) {
+        showNotification("الفصل غير موجود", "danger");
+        return;
+      }
+
+      classNameDisplay.textContent = currentClass.name;
+      loadPointsTable();
+
+      tabs.forEach((t) => t.classList.remove("active"));
+      tabContents.forEach((c) => c.classList.remove("active"));
+
+      document.querySelector('.tab[data-tab="points"]').classList.add("active");
+      document.getElementById("points-tab").classList.add("active");
+      
+      // Generate smart news for this class
+      generateSmartNews();
+      
+      // Update news ticker
+      updateNewsTickerItem();
+      
+      // Show news bar if not hidden
+      const newsBarHidden = localStorage.getItem("newsBarHidden") === "true";
+      if (!newsBarHidden) {
+        newsTicker.classList.remove("hidden");
+        showNewsBtn.classList.remove("visible");
+      }
+    }
+
+    function loadPointsTable() {
+      if (!currentClass) return;
+
+      pointsTableBody.innerHTML = "";
+
+      currentClass.students.forEach((student) => {
+        // Calculate total points including competitionPoints
+        const totalPoints =
+          student.concentration +
+          student.commitment +
+          student.oralExam +
+          student.behavior +
+          (student.competitionPoints || 0);
+        student.points = totalPoints;
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td class="student-name">${student.name}</td>
+          <td class="student-points">${student.points}</td>
+          <td>
+              ${student.concentration}
+              <button class="points-btn" onclick="updateStudentPoints('${student.id}', 'concentration', 1)">+1</button>
+              <button class="points-btn minus-btn" onclick="updateStudentPoints('${student.id}', 'concentration', -1)">-1</button>
+          </td>
+          <td>
+              ${student.commitment}
+              <button class="points-btn" onclick="updateStudentPoints('${student.id}', 'commitment', 1)">+1</button>
+              <button class="points-btn minus-btn" onclick="updateStudentPoints('${student.id}', 'commitment', -1)">-1</button>
+          </td>
+          <td>
+              ${student.oralExam}
+              <button class="points-btn" onclick="updateStudentPoints('${student.id}', 'oralExam', 1)">+1</button>
+              <button class="points-btn minus-btn" onclick="updateStudentPoints('${student.id}', 'oralExam', -1)">-1</button>
+          </td>
+          <td>
+              ${student.behavior}
+              <button class="points-btn" onclick="updateStudentPoints('${student.id}', 'behavior', 1)">+1</button>
+              <button class="points-btn minus-btn" onclick="updateStudentPoints('${student.id}', 'behavior', -1)">-1</button>
+          </td>
+          <td>
+              <button class="student-edit-btn" onclick="showEditStudentModal('${student.id}')">
+                  <i class="fas fa-edit"></i> تعديل
+              </button>
+              <button class="btn btn-danger" onclick="deleteStudent('${student.id}')"><i class="fas fa-trash-alt"></i></button>
+          </td>
+        `;
+
+        pointsTableBody.appendChild(row);
+      });
+    }
+
+    function updateStudentPoints(studentId, category, points) {
+      if (!currentClass) return;
+
+      const student = currentClass.students.find((s) => s.id === studentId);
+      if (!student) return;
+
+      const oldValue = student[category];
+      student[category] += points;
+
+      if (student[category] < 0) {
+        student[category] = 0;
+      }
+
+      // Update last activity
+      student.lastActivity = new Date().toISOString();
+      
+      // Update streak
+      updateStudentStreak(studentId);
+
+      // Recalculate total points including competitionPoints
+      student.points =
+        student.concentration +
+        student.commitment +
+        student.oralExam +
+        student.behavior +
+        (student.competitionPoints || 0);
+
+      saveData();
+      loadPointsTable();
+      
+      // Generate smart news for point change
+      const now = Date.now();
+      const lastUpdate = studentLastNews[studentId] || 0;
+      
+      if (points !== 0 && (now - lastUpdate > 10000)) {
+        studentLastNews[studentId] = now;
+        
+        // Generate encouragement for positive points
+        if (points > 0) {
+          const encouragement = smartNewsTemplates.encouragement[
+            Math.floor(Math.random() * smartNewsTemplates.encouragement.length)
+          ].replace("{student}", student.name);
+          
+          generateNewsItem("تشجيع", encouragement, "success");
+        }
+        
+        // Check for milestones
+        checkMilestones(student);
+      }
+      
+      // Update ranking if on ranking tab
+      if (currentTab === "ranking") {
+        generateRanking();
+      }
+      
+      // Regenerate smart news
+      generateSmartNews();
+    }
+
+    function updateStudentStreak(studentId) {
+      if (!studentStreaks[currentClass.id]) {
+        studentStreaks[currentClass.id] = {};
+      }
+      
+      if (!studentStreaks[currentClass.id][studentId]) {
+        studentStreaks[currentClass.id][studentId] = {
+          lastDate: new Date().toISOString().split('T')[0],
+          streak: 1
+        };
+      } else {
+        const today = new Date().toISOString().split('T')[0];
+        const lastDate = studentStreaks[currentClass.id][studentId].lastDate;
+        
+        if (today === lastDate) {
+          // Already updated today
+          return;
+        }
+        
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = yesterday.toISOString().split('T')[0];
+        
+        if (lastDate === yesterdayStr) {
+          // Consecutive day
+          studentStreaks[currentClass.id][studentId].streak++;
+        } else {
+          // Broken streak
+          studentStreaks[currentClass.id][studentId].streak = 1;
+        }
+        
+        studentStreaks[currentClass.id][studentId].lastDate = today;
+      }
+      
+      saveData();
+    }
+
+    function checkMilestones(student) {
+      const milestones = [10, 25, 50, 100, 200, 500];
+      
+      for (let milestone of milestones) {
+        if (student.points >= milestone && student.points - 1 < milestone) {
+          // Just reached milestone
+          const template = smartNewsTemplates.milestoneApproach[
+            Math.floor(Math.random() * smartNewsTemplates.milestoneApproach.length)
+          ].replace("{student}", student.name)
+           .replace("{points}", "0")
+           .replace("{milestone}", milestone);
+          
+          generateNewsItem("معلم", template, "warning");
+          break;
+        } else if (student.points < milestone && student.points + 5 >= milestone) {
+          // Approaching milestone
+          const pointsNeeded = milestone - student.points;
+          const template = smartNewsTemplates.milestoneApproach[
+            Math.floor(Math.random() * smartNewsTemplates.milestoneApproach.length)
+          ].replace("{student}", student.name)
+           .replace("{points}", pointsNeeded)
+           .replace("{milestone}", milestone);
+          
+          generateNewsItem("معلم", template, "info");
+          break;
+        }
+      }
+    }
+
+    function deleteStudent(studentId) {
+      if (!currentClass || !confirm("هل أنت متأكد من رغبتك في حذف هذا الطالب؟"))
+        return;
+
+      const student = currentClass.students.find(s => s.id === studentId);
+      if (!student) return;
+
+      currentClass.students = currentClass.students.filter((s) => s.id !== studentId);
+      saveData();
+      loadPointsTable();
+      showNotification("تم حذف الطالب بنجاح!", "success");
+      
+      // Generate news item
+      generateNewsItem("النظام", `تم إزالة الطالب "${student.name}" من ${currentClass.name}.`, "danger");
+      
+      // Regenerate smart news
+      generateSmartNews();
+    }
+
+    function generateRanking() {
+      if (!currentClass) return;
+
+      // Store current rankings for comparison
+      const currentRankings = {};
+      const sortedStudents = [...currentClass.students].sort(
+        (a, b) => (b.points || 0) - (a.points || 0)
+      );
+
+      sortedStudents.forEach((student, index) => {
+        currentRankings[student.id] = index + 1;
+      });
+
+      rankingTableBody.innerHTML = "";
+
+      // Find max points for progress bar scaling
+      const maxPoints = sortedStudents.length > 0 ? sortedStudents[0].points : 1;
+
+      sortedStudents.forEach((student, index) => {
+        const row = document.createElement("tr");
+        
+        // Determine rank change
+        let rankChange = "";
+        let rankChangeClass = "";
+        const previousRank = student.previousRank || index + 1;
+        const rankDiff = previousRank - (index + 1);
+        
+        if (rankDiff > 0) {
+          rankChange = `↑ ${rankDiff}`;
+          rankChangeClass = "rank-up";
+        } else if (rankDiff < 0) {
+          rankChange = `↓ ${Math.abs(rankDiff)}`;
+          rankChangeClass = "rank-down";
+        } else {
+          rankChange = "=";
+          rankChangeClass = "rank-same";
+        }
+        
+        // Update student's previous rank
+        student.previousRank = index + 1;
+
+        // Determine rank badge class
+        let rankBadgeClass = "rank-other";
+        if (index === 0) rankBadgeClass = "rank-1";
+        else if (index === 1) rankBadgeClass = "rank-2";
+        else if (index === 2) rankBadgeClass = "rank-3";
+
+        // Calculate progress percentage
+        const progressPercent = maxPoints > 0 ? (student.points / maxPoints) * 100 : 0;
+
+        row.innerHTML = `
+          <td>
+            <div class="rank-badge ${rankBadgeClass}">${index + 1}</div>
+          </td>
+          <td class="student-name">${student.name}</td>
+          <td class="student-points">${student.points}</td>
+          <td>
+            <div class="points-progress">
+              <div class="points-progress-bar" style="width: ${progressPercent}%"></div>
+            </div>
+          </td>
+          <td>
+            <span class="rank-change ${rankChangeClass}">${rankChange}</span>
+          </td>
+        `;
+
+        rankingTableBody.appendChild(row);
+      });
+
+      // Save updated rankings
+      saveData();
+      
+      // Generate ranking news
+      if (sortedStudents.length >= 3) {
+        const topStudent = sortedStudents[0];
+        const secondStudent = sortedStudents[1];
+        const thirdStudent = sortedStudents[2];
+        
+        // Create ranking news
+        const newsText = `${topStudent.name} يتصدر بـ ${topStudent.points} نقطة، يليه ${secondStudent.name} بـ ${secondStudent.points} نقطة.`;
+        generateNewsItem("التصنيفات", newsText, "info");
+      }
+      
+      // Regenerate smart news
+      generateSmartNews();
+    }
+
+    function loadClassesTable() {
+      classesTableBody.innerHTML = "";
+
+      if (classes.length === 0) {
+        const row = document.createElement("tr");
+        row.innerHTML =
+          '<td colspan="4" style="text-align: center;">لا توجد فصول</td>';
+        classesTableBody.appendChild(row);
+        return;
+      }
+
+      classes.forEach((classItem) => {
+        // Find top performer
+        let topPerformer = "لا يوجد";
+        let topPoints = 0;
+        if (classItem.students.length > 0) {
+          const sorted = [...classItem.students].sort((a, b) => b.points - a.points);
+          topPerformer = sorted[0].name;
+          topPoints = sorted[0].points;
+        }
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${classItem.name}</td>
+          <td>${classItem.students.length} طالب</td>
+          <td>${topPerformer} (${topPoints} نقطة)</td>
+          <td>
+              <button class="btn btn-info" onclick="loadClassWithPassword('${classItem.id}')"><i class="fas fa-folder-open"></i> تحميل</button>
+              <button class="btn btn-danger" onclick="deleteClass('${classItem.id}')"><i class="fas fa-trash-alt"></i></button>
+          </td>
+        `;
+
+        classesTableBody.appendChild(row);
+      });
+    }
+
+    function loadClassWithPassword(classId) {
+      const classToLoad = classes.find((c) => c.id === classId);
+
+      if (!classToLoad) {
+        showNotification("الفصل غير موجود", "danger");
+        return;
+      }
+
+      if (classToLoad.password) {
+        document.getElementById("inputPassword").value = "";
+        passwordModal.style.display = "block";
+        confirmPasswordBtn.dataset.classId = classId;
+      } else {
+        loadClass(classId);
+        preloadScreen.style.display = "none";
+        dashboard.style.display = "block";
+      }
+    }
+
+    function deleteClass(classId) {
+      if (!confirm("هل أنت متأكد من رغبتك في حذف هذا الفصل؟ لا يمكن التراجع عن هذا الإجراء."))
+        return;
+
+      const classToDelete = classes.find(c => c.id === classId);
+      if (!classToDelete) return;
+
+      classes = classes.filter((c) => c.id !== classId);
+      saveData();
+      loadClassesTable();
+      showNotification("تم حذف الفصل بنجاح!", "success");
+      
+      // Generate news item
+      generateNewsItem("النظام", `تم حذف الفصل "${classToDelete.name}".`, "danger");
+    }
+
+    function loadScoreboardClassSelector() {
+      scoreboardClassSelector.innerHTML =
+        '<option value="">اختر فصل</option>';
+
+      classes.forEach((classItem) => {
+        const option = document.createElement("option");
+        option.value = classItem.id;
+        option.textContent = classItem.name;
+        scoreboardClassSelector.appendChild(option);
+      });
+    }
+
+    function loadScoreboardStudents(classId) {
+      const selectedClass = classes.find((c) => c.id === classId);
+
+      if (!selectedClass) return;
+
+      // Set current class for scoreboard
+      currentClass = selectedClass;
+
+      player1Select.innerHTML = '<option value="">اختر اللاعب 1</option>';
+      player2Select.innerHTML = '<option value="">اختر اللاعب 2</option>';
+      selectedStudents = { player1: null, player2: null };
+
+      selectedClass.students.forEach((student) => {
+        const option1 = document.createElement("option");
+        option1.value = student.id;
+        option1.textContent = student.name;
+        player1Select.appendChild(option1);
+
+        const option2 = document.createElement("option");
+        option2.value = student.id;
+        option2.textContent = student.name;
+        player2Select.appendChild(option2);
+      });
+
+      resetScoreboard();
+    }
+
+    function updateEplScore(player, points) {
+      // Added guard: must have selected class and both players selected
+      if (!scoreboardClassSelector.value) {
+        showNotification("الرجاء اختيار فصل أولاً", "danger");
+        return;
+      }
+      if (!selectedStudents.player1 || !selectedStudents.player2) {
+        showNotification("الرجاء اختيار كلا اللاعبين قبل التسجيل", "danger");
+        return;
+      }
+
+      const scoreElement = player === 1 ? 
+        document.getElementById("eplPlayer1Score") : 
+        document.getElementById("eplPlayer2Score");
+      
+      // Add animation class for visual feedback
+      scoreElement.classList.add("score-change");
+      setTimeout(() => {
+        scoreElement.classList.remove("score-change");
+      }, 500);
+
+      if (player === 1) {
+        scoreboardPoints.player1 += points;
+        if (scoreboardPoints.player1 < 0) scoreboardPoints.player1 = 0;
+        scoreElement.textContent = scoreboardPoints.player1;
+      } else {
+        scoreboardPoints.player2 += points;
+        if (scoreboardPoints.player2 < 0) scoreboardPoints.player2 = 0;
+        scoreElement.textContent = scoreboardPoints.player2;
+      }
+    }
+
+    function endEplMatch() {
+      if (!scoreboardClassSelector.value) {
+        showNotification("الرجاء اختيار فصل أولاً", "danger");
+        return;
+      }
+
+      if (!selectedStudents.player1 || !selectedStudents.player2) {
+        showNotification("الرجاء اختيار كلا اللاعبين أولاً", "danger");
+        return;
+      }
+
+      if (!currentClass) {
+        showNotification("لم يتم تحميل فصل", "danger");
+        return;
+      }
+      
+      const student1 = currentClass.students.find(
+        (s) => s.id === selectedStudents.player1
+      );
+      const student2 = currentClass.students.find(
+        (s) => s.id === selectedStudents.player2
+      );
+
+      if (!student1 || !student2) {
+        showNotification("اللاعبون المحددون غير موجودين في الفصل الحالي", "danger");
+        return;
+      }
+
+      const pointsToAward =
+        parseInt(document.getElementById("eplPointsToAward").value) || 5;
+
+      let winner = null;
+      let loser = null;
+      if (scoreboardPoints.player1 > scoreboardPoints.player2) {
+        winner = student1;
+        loser = student2;
+      } else if (scoreboardPoints.player2 > scoreboardPoints.player1) {
+        winner = student2;
+        loser = student1;
+      }
+
+      if (winner) {
+        // Add to competitionPoints property specifically
+        winner.competitionPoints = (winner.competitionPoints || 0) + pointsToAward;
+        // Update total points after adding competition points
+        winner.points =
+          winner.concentration +
+          winner.commitment +
+          winner.oralExam +
+          winner.behavior +
+          winner.competitionPoints;
+
+        saveData();
+        loadPointsTable();
+
+        showNotification(
+          `تم منح ${pointsToAward} نقطة لـ ${winner.name} لفوزه في التحدي!`,
+          "success"
+        );
+        
+        // Generate competition news
+        const newsText = `${winner.name} يهزم ${loser.name} بنتيجة ${scoreboardPoints.player1}-${scoreboardPoints.player2} ويكسب ${pointsToAward} نقاط!`;
+        generateNewsItem("منافسة", newsText, "warning");
+      } else {
+        showNotification("انتهى التحدي بالتعادل! لم يتم منح نقاط.", "info");
+        
+        const newsText = `${student1.name} و ${student2.name} تعادلا ${scoreboardPoints.player1}-${scoreboardPoints.player2} في مباراة مثيرة!`;
+        generateNewsItem("منافسة", newsText, "info");
+      }
+
+      resetScoreboard();
+      
+      // Regenerate smart news
+      generateSmartNews();
+    }
+
+    function resetScoreboard() {
+      scoreboardPoints = { player1: 0, player2: 0 };
+      document.getElementById("eplPlayer1Score").textContent = "0";
+      document.getElementById("eplPlayer2Score").textContent = "0";
+      document.getElementById("eplPlayer1Name").textContent = "اللاعب 1";
+      document.getElementById("eplPlayer2Name").textContent = "اللاعب 2";
+      selectedStudents = { player1: null, player2: null };
+      player1Select.value = "";
+      player2Select.value = "";
+      document.getElementById("eplPointsToAward").value = "5";
+
+      goalPlayer1Btn.innerHTML = '<i class="fas fa-plus"></i> هدف للاعب 1';
+      goalPlayer2Btn.innerHTML = '<i class="fas fa-plus"></i> هدف للاعب 2';
+    }
+
+    function pickRandomStudent() {
+      if (!currentClass || currentClass.students.length === 0) {
+        showNotification("لا يوجد طلاب في هذا الفصل", "danger");
+        return;
+      }
+
+      // Disable button during animation
+      pickRandomBtn.disabled = true;
+      pickRandomBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الدوران...';
+      flipCardBtn.disabled = true;
+      awardRandomBtn.disabled = true;
+      askQuestionBtn.disabled = true;
+
+      // Reset card to front
+      studentCard.classList.remove("flipped");
+      
+      // Add suspenseful spinning animation
+      studentCard.classList.add("spinning");
+
+      // Add sound effects simulation with visual feedback
+      const suspenseDots = document.querySelectorAll('.suspense-dot');
+      suspenseDots.forEach(dot => {
+        dot.style.animation = 'dotPulse 0.5s infinite';
+      });
+
+      // After spinning animation, select student and flip card
+      setTimeout(() => {
+        const students = currentClass.students;
+        const randomIndex = Math.floor(Math.random() * students.length);
+        const randomStudent = students[randomIndex];
+
+        // Update card with student info
+        document.getElementById("randomStudentName").textContent = randomStudent.name;
+        document.getElementById("randomStudentPoints").textContent = `النقاط: ${randomStudent.points}`;
+        
+        // Calculate and display rank
+        const sortedStudents = [...currentClass.students].sort((a, b) => b.points - a.points);
+        const rank = sortedStudents.findIndex(s => s.id === randomStudent.id) + 1;
+        document.getElementById("randomStudentRank").textContent = `الترتيب: ${rank}`;
+        
+        // Display streak info if available
+        const streakInfo = studentStreaks[currentClass.id] && studentStreaks[currentClass.id][randomStudent.id];
+        if (streakInfo && streakInfo.streak > 1) {
+          document.getElementById("randomStudentStreak").textContent = `🔥 سلسلة ${streakInfo.streak} أيام`;
+        } else {
+          document.getElementById("randomStudentStreak").textContent = "";
+        }
+
+        // Remove spinning class and add flipped class after a delay for suspense
+        setTimeout(() => {
+          studentCard.classList.remove("spinning");
+          
+          // More suspense before revealing
+          setTimeout(() => {
+            studentCard.classList.add("flipped");
+            
+            // Re-enable buttons
+            pickRandomBtn.disabled = false;
+            pickRandomBtn.innerHTML = '<i class="fas fa-random"></i> دوران مجدد';
+            flipCardBtn.disabled = false;
+            awardRandomBtn.disabled = false;
+            askQuestionBtn.disabled = false;
+            
+            // Reset dots animation
+            suspenseDots.forEach(dot => {
+              dot.style.animation = 'dotPulse 1.5s infinite';
+            });
+
+            showNotification(`تم الاختيار: ${randomStudent.name} (الترتيب ${rank})`, "success");
+            
+            // Generate random selection news
+            const newsText = `${randomStudent.name} تم اختياره عشوائياً للاستجواب!`;
+            generateNewsItem("اختيار عشوائي", newsText, "info");
+          }, 500); // Additional suspense delay
+        }, 500); // Delay after spinning ends
+      }, 3500); // Total spinning time (3.5 seconds)
+    }
+
+    function awardRandomStudentPoint(points = 3) {
+      if (!studentCard.classList.contains("flipped")) {
+        showNotification("الرجاء اختيار طالب أولاً", "warning");
+        return;
+      }
+
+      const studentName = document.getElementById("randomStudentName").textContent;
+      const student = currentClass.students.find(s => s.name === studentName);
+      
+      if (!student) {
+        showNotification("الطالب غير موجود", "danger");
+        return;
+      }
+
+      // Award points in a random category
+      const categories = ['concentration', 'commitment', 'oralExam', 'behavior'];
+      const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+      
+      updateStudentPoints(student.id, randomCategory, points);
+      
+      // Update displayed points
+      document.getElementById("randomStudentPoints").textContent = `النقاط: ${student.points}`;
+      
+      // Recalculate rank
+      const sortedStudents = [...currentClass.students].sort((a, b) => b.points - a.points);
+      const rank = sortedStudents.findIndex(s => s.id === student.id) + 1;
+      document.getElementById("randomStudentRank").textContent = `الترتيب: ${rank}`;
+      
+      showNotification(`تم منح ${points} نقاط لـ ${studentName} في ${categoryNames[randomCategory]}!`, "success");
+    }
+
+    function askRandomStudentQuestion() {
+      if (!studentCard.classList.contains("flipped")) {
+        showNotification("الرجاء اختيار طالب أولاً", "warning");
+        return;
+      }
+
+      const studentName = document.getElementById("randomStudentName").textContent;
+      
+      // Generate a random question in Arabic
+      const questions = [
+        "ما هو الموضوع الرئيسي لدرس اليوم؟",
+        "هل يمكنك شرح المفهوم الذي تعلمناه للتو؟",
+        "ماذا ستضيف إلى هذه المناقشة؟",
+        "كيف ستحل هذه المشكلة؟",
+        "ما هو رأيك في هذا الموضوع؟",
+        "هل يمكنك إعطاء مثال على هذا المفهوم؟",
+        "ما هي الأسئلة التي لديك حول هذا الموضوع؟"
+      ];
+      
+      const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+      
+      showNotification(`سؤال لـ ${studentName}: ${randomQuestion}`, "info");
+      
+      // Generate news item
+      generateNewsItem("وقت السؤال", `تم توجيه سؤال لـ ${studentName}: "${randomQuestion}"`, "info");
+    }
+
+    // Generate smart, contextual news based on class data
+    function generateSmartNews() {
+      if (!currentClass || currentClass.students.length < 2) {
+        smartNewsCache = ["لا يوجد ما يكفي من الطلاب لتوليد أخبار تنافسية بعد."];
+        return;
+      }
+
+      const now = Date.now();
+      // Only regenerate smart news every 30 seconds to avoid excessive computation
+      if (now - lastSmartNewsUpdate < 30000 && smartNewsCache.length > 0) {
+        return;
+      }
+      
+      lastSmartNewsUpdate = now;
+      smartNewsCache = [];
+      
+      // Get sorted students by points
+      const sortedStudents = [...currentClass.students].sort((a, b) => b.points - a.points);
+      
+      // 1. Generate rank challenge news (e.g., "كريم يحتاج 8 نقاط ليكون فوق علي")
+      for (let i = 0; i < Math.min(sortedStudents.length, 5); i++) {
+        const student = sortedStudents[i];
+        if (i > 0) {
+          const targetStudent = sortedStudents[i-1];
+          const pointsNeeded = targetStudent.points - student.points + 1;
+          if (pointsNeeded > 0 && pointsNeeded <= 20) {
+            const rankName = i === 1 ? "الأول" : i === 2 ? "الثاني" : i === 3 ? "الثالث" : `${i}`;
+            const template = smartNewsTemplates.rankChallenge[
+              Math.floor(Math.random() * smartNewsTemplates.rankChallenge.length)
+            ];
+            const news = template
+              .replace("{student}", student.name)
+              .replace("{points}", pointsNeeded)
+              .replace("{target}", targetStudent.name)
+              .replace("{targetRank}", rankName);
+            smartNewsCache.push(news);
+          }
+        }
+      }
+      
+      // 2. Generate encouragement for top performers
+      const topPerformers = sortedStudents.slice(0, 3);
+      topPerformers.forEach(student => {
+        const template = smartNewsTemplates.encouragement[
+          Math.floor(Math.random() * smartNewsTemplates.encouragement.length)
+        ].replace("{student}", student.name);
+        smartNewsCache.push(template);
+      });
+      
+      // 3. Generate streak news
+      sortedStudents.forEach(student => {
+        const streakInfo = studentStreaks[currentClass.id] && studentStreaks[currentClass.id][student.id];
+        if (streakInfo && streakInfo.streak >= 3) {
+          const template = smartNewsTemplates.streakNews[
+            Math.floor(Math.random() * smartNewsTemplates.streakNews.length)
+          ].replace("{student}", student.name)
+           .replace("{streak}", streakInfo.streak);
+          smartNewsCache.push(template);
+        }
+      });
+      
+      // 4. Generate competition news for close rankings
+      if (sortedStudents.length >= 2) {
+        const pointDiff = sortedStudents[0].points - sortedStudents[1].points;
+        if (pointDiff <= 10) {
+          const template = smartNewsTemplates.competitionNews[
+            Math.floor(Math.random() * smartNewsTemplates.competitionNews.length)
+          ].replace("{student1}", sortedStudents[0].name)
+           .replace("{student2}", sortedStudents[1].name)
+           .replace("{points}", pointDiff)
+           .replace("{count}", "2");
+          smartNewsCache.push(template);
+        }
+      }
+      
+      // 5. Generate milestone approaching news
+      sortedStudents.forEach(student => {
+        const milestones = [10, 25, 50, 100, 200, 500];
+        for (let milestone of milestones) {
+          if (student.points < milestone && student.points + 10 >= milestone) {
+            const pointsNeeded = milestone - student.points;
+            const template = smartNewsTemplates.milestoneApproach[
+              Math.floor(Math.random() * smartNewsTemplates.milestoneApproach.length)
+            ].replace("{student}", student.name)
+             .replace("{points}", pointsNeeded)
+             .replace("{milestone}", milestone);
+            smartNewsCache.push(template);
+            break;
+          }
+        }
+      });
+      
+      // 6. Add some general motivational statements in Arabic
+      if (smartNewsCache.length < 5) {
+        const motivational = [
+          "المنافسة تزداد حرارة! الجميع يرفع مستوى لعبه!",
+          "مشاركة رائعة اليوم! استمر في كسب هذه النقاط!",
+          "الترتيب يتغير بسرعة! من سيكون في القمة غداً؟",
+          "كل نقطة مهمة في السباق نحو البطولة!",
+          "التركيز والالتزام هما المفتاح لتسلق التصنيفات!"
+        ];
+        motivational.forEach(msg => smartNewsCache.push(msg));
+      }
+      
+      // Shuffle the news cache
+      shuffleArray(smartNewsCache);
+    }
+
+    // Helper function to shuffle array
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function generateNewsItem(source, message, type = "info") {
+      if (!currentClass) return;
+
+      const newsItem = {
+        id: Date.now().toString(),
+        source: source,
+        message: message,
+        timestamp: new Date().toISOString(),
+        classId: currentClass.id,
+        className: currentClass.name,
+        type: type
+      };
+
+      // Add to class news
+      if (!currentClass.news) {
+        currentClass.news = [];
+      }
+      
+      // Remove old news items for the same student to avoid duplicates
+      // Extract student name from message (simple approach)
+      const studentMatch = message.match(/([\u0600-\u06FF\s]+)\s+(?:يحتاج|يفصل|يقترب|يتفوق|على|يتصدر|يهزم|تم|يظهر)/);
+      if (studentMatch) {
+        const studentName = studentMatch[1].trim();
+        // Remove previous news items for this student in the last 2 minutes
+        const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+        currentClass.news = currentClass.news.filter(item => {
+          if (!item.message.includes(studentName)) return true;
+          if (new Date(item.timestamp) < new Date(twoMinutesAgo)) return true;
+          return false;
+        });
+      }
+      
+      currentClass.news.unshift(newsItem);
+      
+      // Keep only last 100 news items per class
+      if (currentClass.news.length > 100) {
+        currentClass.news = currentClass.news.slice(0, 100);
+      }
+
+      // Add to global news items for ticker
+      newsItems.unshift(newsItem);
+      if (newsItems.length > 200) {
+        newsItems = newsItems.slice(0, 200);
+      }
+
+      saveData();
+      
+      // Update news feed if on news tab
+      if (currentTab === "news") {
+        updateNewsFeed();
+      }
+      
+      // Update news ticker
+      updateNewsTickerItem();
+    }
+
+    function startNewsTicker() {
+      // Clear any existing interval
+      if (newsTickerInterval) {
+        clearInterval(newsTickerInterval);
+      }
+      
+      // Start new interval
+      newsTickerInterval = setInterval(() => {
+        if (currentClass) {
+          updateNewsTickerItem();
+        }
+      }, 15000); // Change every 15 seconds
+    }
+
+    function updateNewsTickerItem() {
+      if (!currentClass) {
+        tickerNews.textContent = "لم يتم تحميل فصل. أنشئ أو حمّل فصلًا لترى أخبارًا مثيرة!";
+        return;
+      }
+
+      // Use smart news cache if available
+      if (smartNewsCache.length > 0) {
+        // Get next smart news item
+        currentNewsIndex = (currentNewsIndex + 1) % smartNewsCache.length;
+        const newsText = smartNewsCache[currentNewsIndex];
+        
+        tickerNews.textContent = newsText;
+        tickerNews.style.animation = 'none';
+        setTimeout(() => {
+          tickerNews.style.animation = 'ticker 25s linear infinite';
+        }, 10);
+        return;
+      }
+
+      // Fallback to regular news
+      const classNews = currentClass.news || [];
+      
+      if (classNews.length === 0) {
+        tickerNews.textContent = `مرحبًا بك في ${currentClass.name}! ابدأ بمنح النقاط لترى تحديثات مثيرة!`;
+        return;
+      }
+
+      // Get next news item (circular)
+      currentNewsIndex = (currentNewsIndex + 1) % Math.min(classNews.length, 20);
+      const newsItem = classNews[currentNewsIndex] || classNews[0];
+
+      if (newsItem) {
+        tickerNews.textContent = `${newsItem.message}`;
+        tickerNews.style.animation = 'none';
+        setTimeout(() => {
+          tickerNews.style.animation = 'ticker 25s linear infinite';
+        }, 10);
+      }
+    }
+
+    function updateNewsFeed() {
+      if (!currentClass) return;
+
+      newsFeed.innerHTML = "";
+
+      // Get news for current class
+      const classNews = currentClass.news || [];
+      
+      if (classNews.length === 0) {
+        newsFeed.innerHTML = `
+          <div class="news-item-card new">
+            <div class="news-item-header">
+              <strong>لا توجد أخبار بعد</strong>
+              <span class="news-item-time">الآن</span>
+            </div>
+            <div class="news-item-text">
+              ستظهر الأخبار هنا عندما يكسب الطلاب النقاط ويشاركون في الأنشطة. تابع للحصول على تحديثات مثيرة!
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      classNews.forEach((item, index) => {
+        const newsCard = document.createElement("div");
+        const timeAgo = getTimeAgo(new Date(item.timestamp));
+        
+        // Determine card type based on news type
+        let cardClass = "news-item-card";
+        if (item.type === "success") cardClass += " new";
+        else if (item.type === "warning") cardClass += " warning";
+        else if (item.type === "danger") cardClass += " danger";
+        else if (item.type === "info") cardClass += " info";
+        else if (index === 0) cardClass += " new"; // Highlight latest
+
+        newsCard.className = cardClass;
+        newsCard.innerHTML = `
+          <div class="news-item-header">
+            <strong>${item.source}</strong>
+            <span class="news-item-time">${timeAgo}</span>
+          </div>
+          <div class="news-item-text">
+            ${item.message}
+          </div>
+        `;
+        newsFeed.appendChild(newsCard);
+      });
+    }
+
+    function clearAllNews() {
+      if (!currentClass || !confirm("هل أنت متأكد من رغبتك في مسح جميع أخبار هذا الفصل؟ لا يمكن التراجع عن هذا الإجراء.")) {
+        return;
+      }
+      
+      currentClass.news = [];
+      saveData();
+      updateNewsFeed();
+      updateNewsTickerItem();
+      showNotification("تم مسح جميع أخبار هذا الفصل", "info");
+    }
+
+    function getTimeAgo(date) {
+      const seconds = Math.floor((new Date() - date) / 1000);
+      
+      if (seconds < 60) return "الآن";
+      
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return `قبل ${minutes} دقيقة`;
+      
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `قبل ${hours} ساعة`;
+      
+      const days = Math.floor(hours / 24);
+      if (days < 7) return `قبل ${days} يوم`;
+      
+      return date.toLocaleDateString('ar-SA');
+    }
+
+    function exportData() {
+      if (classes.length === 0) {
+        showNotification("لا توجد بيانات للتصدير", "danger");
+        return;
+      }
+
+      const dataStr = JSON.stringify(classes, null, 2);
+      const dataUri =
+        "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
+      const exportFileDefaultName = `بيانات_الفصل_${new Date().toISOString().split('T')[0]}.json`;
+
+      const linkElement = document.createElement("a");
+      linkElement.setAttribute("href", dataUri);
+      linkElement.setAttribute("download", exportFileDefaultName);
+      linkElement.click();
+
+      showNotification("تم تصدير البيانات بنجاح!", "success");
+      generateNewsItem("النظام", "تم تصدير جميع بيانات الفصل الدراسي.", "info");
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const importedData = JSON.parse(e.target.result);
+          if (confirm("استيراد البيانات سيستبدل بياناتك الحالية. هل تريد المتابعة؟")) {
+            classes = importedData;
+            saveData();
+            showNotification("تم استيراد البيانات بنجاح!", "success");
+            
+            generateNewsItem("النظام", "تم استيراد بيانات الفصل الدراسي بنجاح.", "info");
+
+            importFileInput.value = "";
+
+            if (currentClass) {
+              loadClass(currentClass.id);
+            }
+            loadClassesTable();
+          }
+        } catch (error) {
+          showNotification("خطأ في تحليل الملف. يرجى التحقق من التنسيق.", "danger");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function saveData() {
+      localStorage.setItem("classroomPointsClasses", JSON.stringify(classes));
+      localStorage.setItem("classroomNews", JSON.stringify(newsItems));
+      localStorage.setItem("studentStreaks", JSON.stringify(studentStreaks));
+      localStorage.setItem("studentLastNews", JSON.stringify(studentLastNews));
+      
+      // Save previous rankings for each student in each class
+      classes.forEach(classItem => {
+        classItem.students.forEach(student => {
+          if (student.previousRank) {
+            if (!previousRankings[classItem.id]) {
+              previousRankings[classItem.id] = {};
+            }
+            previousRankings[classItem.id][student.id] = student.previousRank;
+          }
+        });
+      });
+      
+      localStorage.setItem("previousRankings", JSON.stringify(previousRankings));
+    }
+
+    function showNotification(message, type) {
+      notification.textContent = message;
+      notification.className = "notification show";
+
+      if (type === "success") {
+        notification.style.background =
+          "linear-gradient(to left, var(--success), #00cc77)";
+        notification.style.color = "var(--epl-dark)";
+      } else if (type === "danger") {
+        notification.style.background =
+          "linear-gradient(to left, var(--danger), #bd2130)";
+        notification.style.color = "white";
+      } else if (type === "info") {
+        notification.style.background =
+          "linear-gradient(to left, var(--info), #0077b6)";
+        notification.style.color = "white";
+      } else if (type === "warning") {
+        notification.style.background =
+          "linear-gradient(to left, var(--warning), #e0a800)";
+        notification.style.color = "#212529";
+      }
+
+      setTimeout(() => {
+        notification.classList.remove("show");
+      }, 3000);
+    }
+
+    function togglePasswordVisibility(fieldId, icon) {
+      const passwordField = document.getElementById(fieldId);
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        passwordField.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+
+    // Make functions available globally
+    window.updateStudentPoints = updateStudentPoints;
+    window.deleteStudent = deleteStudent;
+    window.showEditStudentModal = showEditStudentModal;
+    window.loadClassWithPassword = loadClassWithPassword;
+    window.deleteClass = deleteClass;
+    window.updateEplScore = updateEplScore;
+  </script>
+</body>
+</html>

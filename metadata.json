@@ -1,0 +1,6 @@
+{
+  "name": "دوري PPT — منصة المنافسات التعليمية",
+  "description": "منصة تفاعلية لإدارة نقاط الطلاب ومنافسات الفصل الدراسي بطابع الدوري الإنجليزي الممتاز، مصممة للسبورة الذكية وجلسات التعليم الأونلاين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

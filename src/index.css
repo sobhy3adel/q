@@ -1,0 +1,586 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Noto Sans Arabic Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+
+@font-face {
+  font-family: "Noto Sans Arabic Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@layer base {
+  :root,
+  [data-ui="broadcast"][data-mode="dark"] {
+    font-size: 16px;
+    --font-display: "Noto Sans Arabic Variable", "Noto Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: "Noto Sans Arabic Variable", "Noto Sans Arabic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Broadcast Studio — Dark */
+    --bg-canvas: #07020c;
+    --bg-surface: #12061c;
+    --bg-elevated: #1a0b28;
+    --bg-subtle: #241136;
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --text-primary: #f9f8fc;
+    --text-secondary: #cabed8;
+    --text-muted: #8f80a1;
+
+    --epl-plum: #37003c;
+    --epl-plum-deep: #16011b;
+    --epl-emerald: #00ff87;
+    --epl-emerald-bright: #00ff87;
+    --accent-solid: #00ff87;
+    --accent-ink: #14061f;
+    --epl-crimson: #ff2882;
+    --epl-cyan: #05f0ff;
+
+    --broadcast-bar: #130117;
+    --broadcast-header: #250029;
+    --broadcast-panel: #120319;
+    --broadcast-card: #1d0329;
+    --broadcast-wing: #37003c;
+    --leader-bg: #2a0030;
+    --leader-ink: #ffffff;
+    --leader-muted: rgba(255, 255, 255, 0.72);
+    --leader-border: #00ff87;
+    --broadcast-accent: #00ff87;
+    --broadcast-accent-ink: #14061f;
+    --card-glow: none;
+    --ui-radius: 0.375rem;
+  }
+
+  [data-ui="broadcast"][data-mode="light"] {
+    /* Broadcast Studio — Light */
+    --bg-canvas: #efedf4;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f7f5fa;
+    --bg-subtle: #e7e3ef;
+    --border-hairline: rgba(55, 0, 60, 0.15);
+    --text-primary: #17041f;
+    --text-secondary: #4e405b;
+    --text-muted: #756883;
+
+    --epl-plum: #37003c;
+    --epl-plum-deep: #1e0022;
+    --epl-emerald: #008c4a;
+    --epl-emerald-bright: #00e67a;
+    --accent-solid: #00e67a;
+    --accent-ink: #072213;
+    --epl-crimson: #e90052;
+    --epl-cyan: #04a7d9;
+
+    --broadcast-bar: #16011b;
+    --broadcast-header: #250029;
+    --broadcast-panel: #120319;
+    --broadcast-card: #1d0329;
+    --broadcast-wing: #37003c;
+    --leader-bg: #2a0030;
+    --leader-ink: #ffffff;
+    --leader-muted: rgba(255, 255, 255, 0.78);
+    --leader-border: #00e67a;
+    --broadcast-accent: #00ff87;
+    --broadcast-accent-ink: #14061f;
+    --card-glow: 0 2px 10px rgba(55, 0, 60, 0.06);
+    --ui-radius: 0.375rem;
+  }
+
+  [data-ui="classic"][data-mode="light"] {
+    /* Classic Championship Ledger — Light (Warm Ivory Parchment + Royal Navy + Burnished Gold) */
+    --bg-canvas: #f2ede0;
+    --bg-surface: #fffdf8;
+    --bg-elevated: #f7f1e3;
+    --bg-subtle: #e9e0ca;
+    --border-hairline: rgba(22, 40, 80, 0.18);
+    --text-primary: #141d33;
+    --text-secondary: #3c4863;
+    --text-muted: #65718b;
+
+    --epl-plum: #162850;
+    --epl-plum-deep: #0b1630;
+    --epl-emerald: #8f5e00;
+    --epl-emerald-bright: #eab308;
+    --accent-solid: #eab308;
+    --accent-ink: #121a2e;
+    --epl-crimson: #be123c;
+    --epl-cyan: #1d4ed8;
+
+    --broadcast-bar: #101e3f;
+    --broadcast-header: #162850;
+    --broadcast-panel: #0c1630;
+    --broadcast-card: #15254a;
+    --broadcast-wing: #1e3466;
+    --leader-bg: #15264c;
+    --leader-ink: #fffdf8;
+    --leader-muted: rgba(255, 253, 248, 0.75);
+    --leader-border: #d99f08;
+    --broadcast-accent: #f4c145;
+    --broadcast-accent-ink: #121a2e;
+    --card-glow: 0 3px 12px rgba(20, 29, 51, 0.06);
+    --ui-radius: 0.25rem;
+  }
+
+  [data-ui="classic"][data-mode="dark"] {
+    /* Classic Championship Ledger — Dark (Midnight Navy + Warm Ivory + Antique Gold) */
+    --bg-canvas: #080f1f;
+    --bg-surface: #101b36;
+    --bg-elevated: #172549;
+    --bg-subtle: #20315c;
+    --border-hairline: rgba(244, 193, 69, 0.22);
+    --text-primary: #f7f2e4;
+    --text-secondary: #c9d2e5;
+    --text-muted: #8c9bbd;
+
+    --epl-plum: #1c3163;
+    --epl-plum-deep: #081126;
+    --epl-emerald: #f4c145;
+    --epl-emerald-bright: #fcd34d;
+    --accent-solid: #f4c145;
+    --accent-ink: #101a32;
+    --epl-crimson: #fb4d75;
+    --epl-cyan: #60a5fa;
+
+    --broadcast-bar: #091124;
+    --broadcast-header: #132245;
+    --broadcast-panel: #091124;
+    --broadcast-card: #142347;
+    --broadcast-wing: #1d3263;
+    --leader-bg: #1b2f5e;
+    --leader-ink: #fffdf8;
+    --leader-muted: rgba(255, 253, 248, 0.76);
+    --leader-border: #f4c145;
+    --broadcast-accent: #f4c145;
+    --broadcast-accent-ink: #101a32;
+    --card-glow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --ui-radius: 0.25rem;
+  }
+
+  [data-ui="ps5"][data-mode="dark"] {
+    /* PS5 Horizon — Dark (Deep Obsidian Sapphire + DualSense Ice Blue + Glass) */
+    --bg-canvas: #040814;
+    --bg-surface: #0a142d;
+    --bg-elevated: #101f42;
+    --bg-subtle: #162b5c;
+    --border-hairline: rgba(125, 211, 252, 0.2);
+    --text-primary: #f1f6ff;
+    --text-secondary: #b6c8eb;
+    --text-muted: #7891be;
+
+    --epl-plum: #0b2458;
+    --epl-plum-deep: #05112e;
+    --epl-emerald: #38bdf8;
+    --epl-emerald-bright: #67e8f9;
+    --accent-solid: #38bdf8;
+    --accent-ink: #031229;
+    --epl-crimson: #fb376a;
+    --epl-cyan: #7dd3fc;
+
+    --broadcast-bar: #050d21;
+    --broadcast-header: #0b1c40;
+    --broadcast-panel: #040a1a;
+    --broadcast-card: #0c1b3d;
+    --broadcast-wing: #102a63;
+    --leader-bg: #0c2356;
+    --leader-ink: #f8fbff;
+    --leader-muted: rgba(226, 240, 255, 0.78);
+    --leader-border: #38bdf8;
+    --broadcast-accent: #38bdf8;
+    --broadcast-accent-ink: #031229;
+    --card-glow: 0 10px 32px rgba(2, 132, 199, 0.16);
+    --ui-radius: 1.5rem;
+  }
+
+  [data-ui="ps5"][data-mode="light"] {
+    /* PS5 Horizon — Light (Glacier White Console Shell + Electric PlayStation Blue) */
+    --bg-canvas: #eef3fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f5f8fe;
+    --bg-subtle: #e1eaf8;
+    --border-hairline: rgba(2, 132, 199, 0.18);
+    --text-primary: #0b1528;
+    --text-secondary: #3c4e70;
+    --text-muted: #667899;
+
+    --epl-plum: #0369a1;
+    --epl-plum-deep: #0c4a6e;
+    --epl-emerald: #0284c7;
+    --epl-emerald-bright: #38bdf8;
+    --accent-solid: #0284c7;
+    --accent-ink: #ffffff;
+    --epl-crimson: #e11d48;
+    --epl-cyan: #0ea5e9;
+
+    --broadcast-bar: #071738;
+    --broadcast-header: #0c2250;
+    --broadcast-panel: #06132f;
+    --broadcast-card: #0b1f48;
+    --broadcast-wing: #102d69;
+    --leader-bg: #072154;
+    --leader-ink: #ffffff;
+    --leader-muted: rgba(224, 242, 254, 0.8);
+    --leader-border: #0ea5e9;
+    --broadcast-accent: #38bdf8;
+    --broadcast-accent-ink: #031229;
+    --card-glow: 0 10px 28px rgba(14, 165, 233, 0.1);
+    --ui-radius: 1.5rem;
+  }
+
+  [data-ui="command"][data-mode="dark"] {
+    /* Command Split — Dark (Obsidian Graphite + Tactical Cyan + Amber Telemetry) */
+    --bg-canvas: #0a0e14;
+    --bg-surface: #121821;
+    --bg-elevated: #19222e;
+    --bg-subtle: #222e3d;
+    --border-hairline: rgba(148, 163, 184, 0.18);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #7e8ea3;
+
+    --epl-plum: #164e63;
+    --epl-plum-deep: #082f49;
+    --epl-emerald: #22d3ee;
+    --epl-emerald-bright: #67e8f9;
+    --accent-solid: #22d3ee;
+    --accent-ink: #062129;
+    --epl-crimson: #fb7185;
+    --epl-cyan: #38bdf8;
+
+    --broadcast-bar: #0d141d;
+    --broadcast-header: #13202e;
+    --broadcast-panel: #0b111a;
+    --broadcast-card: #121c29;
+    --broadcast-wing: #164e63;
+    --leader-bg: #0f2c3a;
+    --leader-ink: #f8fafc;
+    --leader-muted: rgba(226, 232, 240, 0.78);
+    --leader-border: #22d3ee;
+    --broadcast-accent: #22d3ee;
+    --broadcast-accent-ink: #062129;
+    --card-glow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --ui-radius: 0.65rem;
+  }
+
+  [data-ui="command"][data-mode="light"] {
+    /* Command Split — Light (Crisp Blueprint Paper + Deep Teal-Slate) */
+    --bg-canvas: #f2f5f9;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-subtle: #e2e8f0;
+    --border-hairline: rgba(15, 23, 42, 0.14);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    --epl-plum: #0f766e;
+    --epl-plum-deep: #134e4a;
+    --epl-emerald: #0f766e;
+    --epl-emerald-bright: #14b8a6;
+    --accent-solid: #0f766e;
+    --accent-ink: #ffffff;
+    --epl-crimson: #e11d48;
+    --epl-cyan: #0284c7;
+
+    --broadcast-bar: #0f172a;
+    --broadcast-header: #1e293b;
+    --broadcast-panel: #0f172a;
+    --broadcast-card: #1e293b;
+    --broadcast-wing: #0f766e;
+    --leader-bg: #114240;
+    --leader-ink: #ffffff;
+    --leader-muted: rgba(241, 245, 249, 0.8);
+    --leader-border: #14b8a6;
+    --broadcast-accent: #2dd4bf;
+    --broadcast-accent-ink: #072220;
+    --card-glow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --ui-radius: 0.65rem;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  [data-ui="broadcast"][data-mode="dark"] body {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(55, 0, 60, 0.42) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 35% at 50% 100%, rgba(0, 255, 135, 0.06) 0%, transparent 75%);
+    background-attachment: fixed;
+  }
+
+  [data-ui="classic"][data-mode="light"] body {
+    background-image:
+      radial-gradient(ellipse 85% 40% at 50% 0%, rgba(234, 179, 8, 0.09) 0%, transparent 72%),
+      radial-gradient(ellipse 70% 35% at 50% 100%, rgba(22, 40, 80, 0.05) 0%, transparent 75%);
+    background-attachment: fixed;
+  }
+
+  [data-ui="classic"][data-mode="dark"] body {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(244, 193, 69, 0.1) 0%, transparent 72%),
+      radial-gradient(ellipse 70% 35% at 50% 100%, rgba(28, 49, 99, 0.25) 0%, transparent 75%);
+    background-attachment: fixed;
+  }
+
+  [data-ui="ps5"][data-mode="dark"] body {
+    background-image:
+      radial-gradient(ellipse 75% 48% at 18% 0%, rgba(0, 112, 243, 0.28) 0%, transparent 70%),
+      radial-gradient(ellipse 70% 45% at 85% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 68%),
+      radial-gradient(ellipse 65% 35% at 50% 100%, rgba(0, 112, 243, 0.14) 0%, transparent 75%);
+    background-attachment: fixed;
+  }
+
+  [data-ui="ps5"][data-mode="light"] body {
+    background-image:
+      radial-gradient(ellipse 75% 48% at 18% 0%, rgba(14, 165, 233, 0.14) 0%, transparent 70%),
+      radial-gradient(ellipse 70% 45% at 85% 12%, rgba(59, 130, 246, 0.12) 0%, transparent 68%);
+    background-attachment: fixed;
+  }
+
+  [data-ui="command"] body {
+    background-image:
+      linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+    background-size: 36px 36px;
+    background-position: top center;
+  }
+
+  [data-ui="command"][data-mode="dark"] body {
+    background-image:
+      linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  }
+
+  [data-ui="command"][data-mode="light"] body {
+    background-image:
+      linear-gradient(to right, rgba(15, 118, 110, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 118, 110, 0.045) 1px, transparent 1px);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-mono-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* TV Broadcast Angled Chamfers & Sheen Effects */
+@keyframes tvSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.tv-sheen-once {
+  position: relative;
+  overflow: hidden;
+}
+
+.tv-sheen-once::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: tvSheenSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Broadcast Slanted Wing Helpers — strictly active in Broadcast Studio mode */
+[data-ui="broadcast"][dir="rtl"] .tv-wing-start {
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+[data-ui="broadcast"][dir="ltr"] .tv-wing-start {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+[data-ui="broadcast"][dir="rtl"] .tv-wing-end {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+}
+[data-ui="broadcast"][dir="ltr"] .tv-wing-end {
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 768px) {
+  [data-ui="broadcast"][dir="rtl"] .tv-wing-end-md {
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+  }
+  [data-ui="broadcast"][dir="ltr"] .tv-wing-end-md {
+    clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.tv-arena-backdrop {
+  background:
+    radial-gradient(ellipse 46% 52% at 15% 0%, rgba(0, 255, 135, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 85% 0%, rgba(255, 40, 130, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, #1b0125 0%, #100116 58%, #09010e 100%);
+}
+
+[data-ui="classic"] .tv-arena-backdrop {
+  background:
+    radial-gradient(ellipse 48% 52% at 15% 0%, rgba(244, 193, 69, 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 85% 0%, rgba(200, 30, 75, 0.12) 0%, transparent 72%),
+    linear-gradient(180deg, #14244a 0%, #0d1832 58%, #081023 100%);
+}
+
+[data-ui="ps5"] .tv-arena-backdrop {
+  background:
+    radial-gradient(ellipse 52% 54% at 16% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 52% at 84% 0%, rgba(0, 112, 243, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #0b1c40 0%, #061028 58%, #030816 100%);
+}
+
+[data-ui="command"] .tv-arena-backdrop {
+  background:
+    radial-gradient(ellipse 50% 50% at 18% 0%, rgba(34, 211, 238, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 50% at 82% 0%, rgba(251, 113, 133, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, #121c29 0%, #0b111a 60%, #070b11 100%);
+}
+
+.tv-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.tv-goal-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -24deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 18px,
+    transparent 18px,
+    transparent 42px
+  );
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(143, 128, 161, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(143, 128, 161, 0.6);
+}
+
+/* Adaptive Transparent Logo Contrast (zero opaque box) */
+.logo-adaptive {
+  filter: drop-shadow(0 1px 2px rgba(23, 4, 31, 0.1));
+  transition: filter 0.2s ease;
+}
+
+.dark .logo-adaptive,
+[data-mode="dark"] .logo-adaptive,
+.logo-on-dark {
+  filter: invert(1) hue-rotate(180deg) contrast(1.06) drop-shadow(0 2px 12px rgba(0, 255, 135, 0.24));
+}
+
+[data-ui="ps5"][data-mode="dark"] .logo-adaptive {
+  filter: invert(1) hue-rotate(180deg) contrast(1.06) drop-shadow(0 2px 14px rgba(56, 189, 248, 0.35));
+}
+
+@keyframes loginStripeShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.login-accent-stripe {
+  background: linear-gradient(90deg, #00ff87, #05f0ff, #7a1e85, #ff2882, #00ff87);
+  background-size: 220% 100%;
+  animation: loginStripeShift 7s ease-in-out infinite;
+}
+
+[data-ui="classic"] .login-accent-stripe {
+  background: linear-gradient(90deg, #f4c145, #162850, #c81e4b, #f4c145);
+  background-size: 220% 100%;
+}
+
+[data-ui="ps5"] .login-accent-stripe {
+  background: linear-gradient(90deg, #38bdf8, #0070f3, #a5f3fc, #0284c7, #38bdf8);
+  background-size: 220% 100%;
+}
+
+[data-ui="command"] .login-accent-stripe {
+  background: linear-gradient(90deg, #22d3ee, #0f766e, #fb7185, #22d3ee);
+  background-size: 220% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
